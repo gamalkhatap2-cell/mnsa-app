@@ -1,1037 +1,428 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>منصة إدارة التجارة الإلكترونية والمحاسبة والشحن</title>
-<meta name="claude:search" content="لوحة تحكم عربية وإنجليزية لإدارة متجر إلكتروني: لوحة ربح برسوم بيانية، تتبع شركات الشحن (بوسطة وغيرها)، المحفظة والباقات والتكلفة لكل أوردر، المتجر وصفحات الهبوط، الإعلانات، المصاريف وحسابات الشركاء. تعمل ببيانات تجريبية وتحفظ في المتصفح.">
+<meta charset="UTF-8">
+<title>منصة SaaS - Demo</title>
 <style>
-:root{--bg:#070b16;--bg-grad:radial-gradient(circle at top right,rgba(59,130,246,.14),transparent 36%),radial-gradient(circle at top left,rgba(139,92,246,.12),transparent 34%),linear-gradient(180deg,#070b16 0%,#0b1122 100%);--panel:rgba(17,25,46,.88);--panel-solid:#11192e;--panel-2:#17223d;--text:#f8fafc;--muted:#94a3b8;--border:rgba(148,163,184,.16);--accent:#3b82f6;--accent-grad:linear-gradient(135deg,#3b82f6 0%,#6366f1 100%);--green:#10b981;--red:#ef4444;--amber:#f59e0b;--shadow:0 12px 30px rgba(2,6,23,.38);--radius:16px;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body.light-mode{--bg:#f1f5f9;--bg-grad:radial-gradient(circle at top right,rgba(37,99,235,.08),transparent 35%),linear-gradient(180deg,#f8fafc 0%,#eef2f6 100%);--panel:rgba(255,255,255,.92);--panel-solid:#fff;--panel-2:#f1f5f9;--text:#0f172a;--muted:#64748b;--border:rgba(15,23,42,.1);--accent:#2563eb;--accent-grad:linear-gradient(135deg,#2563eb 0%,#4f46e5 100%);--green:#059669;--red:#dc2626;--amber:#d97706;--shadow:0 10px 25px rgba(15,23,42,.07)}
-*{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
-body{margin:0;background:var(--bg);background-image:var(--bg-grad);color:var(--text);min-height:100vh;transition:background .25s ease,color .2s ease}
-button,input,select,textarea{font-family:inherit;color:var(--text);background:var(--panel-2);border:1px solid var(--border);border-radius:12px;padding:9px 13px;font-size:13.5px;transition:all .16s ease}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(59,130,246,.16)}
-button{cursor:pointer;background:var(--accent-grad);color:#fff;border:none;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 14px rgba(37,99,235,.25)}
-button:hover{transform:translateY(-1px);filter:brightness(1.05)}
-button:active{transform:translateY(0) scale(.985)}
-button.secondary{background:var(--panel-2);color:var(--text);border:1px solid var(--border);box-shadow:none}
-button.secondary:hover{border-color:var(--accent);background:var(--panel-solid)}
-button.success{background:linear-gradient(135deg,#10b981,#059669);color:#fff;box-shadow:0 4px 14px rgba(16,185,129,.25)}
-button.danger{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;box-shadow:0 4px 14px rgba(239,68,68,.22)}
-button.warn{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;box-shadow:0 4px 14px rgba(245,158,11,.22)}
-button.sm{padding:6px 11px;font-size:12px;border-radius:10px}
-.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}
-.login-card{width:100%;max-width:460px;background:var(--panel);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:22px;padding:28px;box-shadow:var(--shadow)}
-.auth-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px;background:var(--panel-2);padding:5px;border-radius:14px}
-.field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}
-.field label{font-size:12.5px;color:var(--muted);font-weight:600}
-.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--panel);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:11px}
-.brand-badge{width:42px;height:42px;border-radius:13px;color:#fff;overflow:hidden;background:var(--accent-grad);display:grid;place-items:center;font-weight:800;font-size:18px;box-shadow:0 6px 18px rgba(59,130,246,.35);flex-shrink:0}
-.brand-badge img{width:100%;height:100%;object-fit:cover}
-.top-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.pill{padding:4px 11px;border-radius:999px;font-size:11.5px;font-weight:600;background:var(--panel-2);border:1px solid var(--border);color:var(--muted)}
-.pill.sim{border-color:rgba(245,158,11,.45);color:var(--amber);background:rgba(245,158,11,.1)}
-.pill.live{border-color:rgba(16,185,129,.45);color:var(--green);background:rgba(16,185,129,.1)}
-.container{max-width:1380px;margin:0 auto;padding:20px 20px 92px}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;background:var(--panel);backdrop-filter:blur(14px);padding:8px;border-radius:16px;border:1px solid var(--border);box-shadow:var(--shadow)}
-.tab-btn{background:transparent;color:var(--muted);border:1px solid transparent;box-shadow:none;padding:8px 14px;border-radius:11px;font-size:13px}
-.tab-btn:hover{color:var(--text);background:var(--panel-2);transform:none}
-.tab-btn.active{background:var(--accent-grad);color:#fff;box-shadow:0 4px 14px rgba(59,130,246,.3)}
-.grid-6{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:12px;margin-bottom:16px}
-.grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:14px;margin-bottom:16px}
-.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:14px;margin-bottom:16px}
-.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-bottom:16px}
-.card{background:var(--panel);backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
-.bosta-card{background:var(--panel-2);border:1px solid var(--border);border-radius:14px;padding:14px 15px;cursor:pointer;transition:all .16s ease}
-.bosta-card:hover{border-color:var(--accent);transform:translateY(-2px);background:var(--panel-solid)}
-.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-inline-end:6px;box-shadow:0 0 10px var(--green)}
-.card-title{font-size:12.5px;color:var(--muted);margin-bottom:6px;font-weight:600}
-.card-val{font-size:21px;font-weight:800;letter-spacing:-.3px}
-.card-sub{font-size:11.5px;color:var(--muted);margin-top:6px}
-.pos{color:var(--green)}.neg{color:var(--red)}.warn-txt{color:var(--amber)}.info-txt{color:var(--accent)}
-.section-hdr{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
-.section-hdr h2{margin:0;font-size:18px;font-weight:800}
-.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:14px;background:var(--panel-solid)}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{padding:11px 13px;text-align:start;border-bottom:1px solid var(--border);white-space:nowrap;vertical-align:middle}
-th{background:var(--panel-2);color:var(--muted);font-weight:700;font-size:12px}
-tr:hover td{background:rgba(59,130,246,.04)}
-tr:last-child td{border-bottom:none}
-.bar-chart{display:flex;align-items:flex-end;justify-content:space-around;height:185px;padding:14px 10px 0;border-bottom:1px solid var(--border);gap:12px}
-.bar-col{display:flex;flex-direction:column;align-items:center;flex:1;max-width:84px}
-.bar-fill{width:100%;border-radius:10px 10px 4px 4px;min-height:8px;transition:height .3s ease}
-.bar-lbl{font-size:11px;color:var(--muted);margin-top:7px;text-align:center;font-weight:600}
-.bar-num{font-size:11px;font-weight:700;margin-bottom:5px}
-.donut-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:18px;justify-content:center;padding:8px 0}
-.donut-ring{width:146px;height:146px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--border)}
-.donut-hole{width:92px;height:92px;border-radius:50%;background:var(--panel-solid);display:grid;place-items:center;text-align:center;font-size:11.5px;font-weight:800;padding:6px}
-.legend-list{display:flex;flex-direction:column;gap:8px;font-size:12px}
-.legend-item{display:flex;align-items:center;gap:8px}
-.legend-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
-.prod-thumb{width:46px;height:46px;border-radius:11px;object-fit:cover;border:1px solid var(--border)}
-.prod-thumb-ph{width:46px;height:46px;border-radius:11px;border:1px solid var(--border);background:var(--panel-2);color:var(--muted);font-size:11px;display:inline-flex;align-items:center;justify-content:center}
-.wa-float{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));right:20px;z-index:45;background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;border:none;border-radius:999px;padding:12px 20px;font-weight:800;font-size:13.5px;box-shadow:0 12px 28px rgba(22,163,74,.35)}
-.row-inline{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,.72);backdrop-filter:blur(5px);display:none;place-items:center;z-index:60;padding:16px}
-.modal-backdrop.open{display:grid}
-.modal{width:100%;max-width:720px;max-height:90vh;overflow-y:auto;background:var(--panel-solid);border:1px solid var(--border);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
-.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:20px;z-index:80;background:var(--panel-solid);color:var(--text);border:1px solid var(--accent);padding:12px 16px;border-radius:14px;font-size:13px;font-weight:600;display:none;max-width:380px;box-shadow:var(--shadow)}
-.toast.show{display:block}
-.muted{color:var(--muted);font-size:12px}
-hr{border:none;border-top:1px solid var(--border);margin:14px 0}
+  * { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body { background:#0f172a; color:#e2e8f0; display:flex; min-height:100vh; }
+  
+  /* Sidebar */
+  .sidebar { width:240px; background:#1e293b; padding:20px 0; border-left:1px solid #334155; }
+  .logo { padding:0 20px 20px; font-size:20px; font-weight:bold; color:#10b981; border-bottom:1px solid #334155; margin-bottom:20px; }
+  .nav-item { padding:12px 20px; cursor:pointer; transition:0.2s; display:flex; align-items:center; gap:10px; font-size:14px; }
+  .nav-item:hover { background:#334155; }
+  .nav-item.active { background:#10b981; color:#000; font-weight:bold; }
+  .nav-item .icon { width:20px; }
+  
+  /* Main */
+  .main { flex:1; padding:24px; overflow:auto; }
+  .header { display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; }
+  .header h1 { font-size:24px; }
+  .user-box { display:flex; align-items:center; gap:10px; background:#1e293b; padding:8px 16px; border-radius:8px; }
+  .avatar { width:32px; height:32px; border-radius:50%; background:#10b981; display:flex; align-items:center; justify-content:center; font-weight:bold; color:#000; }
+  
+  /* Stats */
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:24px; }
+  .stat-card { background:#1e293b; padding:20px; border-radius:12px; border:1px solid #334155; }
+  .stat-card .label { font-size:13px; color:#94a3b8; margin-bottom:8px; }
+  .stat-card .value { font-size:26px; font-weight:bold; color:#10b981; }
+  .stat-card .sub { font-size:12px; color:#64748b; margin-top:6px; }
+  .stat-card.warn .value { color:#f59e0b; }
+  .stat-card.danger .value { color:#ef4444; }
+  
+  /* Panel */
+  .panel { background:#1e293b; border-radius:12px; padding:20px; margin-bottom:24px; border:1px solid #334155; }
+  .panel-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+  .panel-title { font-size:16px; font-weight:bold; }
+  
+  /* Table */
+  table { width:100%; border-collapse:collapse; }
+  th { text-align:right; padding:12px; font-size:13px; color:#94a3b8; border-bottom:1px solid #334155; }
+  td { padding:12px; font-size:14px; border-bottom:1px solid #334155; }
+  tr:hover td { background:#0f172a; }
+  
+  /* Badges */
+  .badge { display:inline-block; padding:4px 10px; border-radius:6px; font-size:12px; font-weight:bold; }
+  .badge.pending { background:#f59e0b22; color:#f59e0b; }
+  .badge.confirmed { background:#3b82f622; color:#3b82f6; }
+  .badge.shipped { background:#8b5cf622; color:#8b5cf6; }
+  .badge.delivered { background:#10b98122; color:#10b981; }
+  .badge.returned { background:#ef444422; color:#ef4444; }
+  
+  /* Buttons */
+  .btn { padding:8px 16px; border-radius:8px; border:none; cursor:pointer; font-size:13px; font-weight:bold; }
+  .btn-primary { background:#10b981; color:#000; }
+  .btn-outline { background:transparent; color:#e2e8f0; border:1px solid #334155; }
+  .btn-outline:hover { background:#334155; }
+  
+  /* Filters */
+  .filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+  .filter { padding:6px 14px; border-radius:20px; background:#0f172a; border:1px solid #334155; font-size:13px; cursor:pointer; }
+  .filter.active { background:#10b981; color:#000; border-color:#10b981; font-weight:bold; }
+  
+  /* Product grid */
+  .product-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:16px; }
+  .product-card { background:#0f172a; border-radius:10px; padding:14px; border:1px solid #334155; }
+  .product-img { height:120px; background:#334155; border-radius:8px; margin-bottom:10px; display:flex; align-items:center; justify-content:center; font-size:40px; }
+  .product-name { font-size:14px; font-weight:bold; margin-bottom:6px; }
+  .product-price { color:#10b981; font-size:16px; font-weight:bold; }
+  .product-stock { font-size:12px; color:#94a3b8; margin-top:4px; }
+  
+  /* Wallet */
+  .wallet-box { background:linear-gradient(135deg,#10b981,#059669); padding:20px; border-radius:12px; color:#000; }
+  .wallet-box .label { font-size:13px; opacity:0.8; }
+  .wallet-box .balance { font-size:32px; font-weight:bold; margin:8px 0; }
+  
+  /* Modal */
+  .modal-bg { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); align-items:center; justify-content:center; z-index:100; }
+  .modal-bg.show { display:flex; }
+  .modal { background:#1e293b; padding:24px; border-radius:12px; max-width:500px; width:90%; }
+  .modal h3 { margin-bottom:16px; }
+  .modal input, .modal select { width:100%; padding:10px; margin-bottom:12px; background:#0f172a; border:1px solid #334155; color:#e2e8f0; border-radius:8px; }
+  
+  /* AI chat */
+  .ai-box { position:fixed; bottom:24px; left:24px; width:340px; background:#1e293b; border-radius:12px; border:1px solid #10b981; overflow:hidden; box-shadow:0 10px 40px rgba(0,0,0,0.5); }
+  .ai-header { background:#10b981; color:#000; padding:12px 16px; font-weight:bold; display:flex; justify-content:space-between; }
+  .ai-messages { height:200px; overflow:auto; padding:12px; font-size:13px; }
+  .ai-msg { margin-bottom:10px; padding:8px 12px; border-radius:8px; }
+  .ai-msg.bot { background:#0f172a; }
+  .ai-msg.user { background:#10b98122; text-align:left; }
+  .ai-input { display:flex; border-top:1px solid #334155; }
+  .ai-input input { flex:1; padding:10px; background:transparent; border:none; color:#e2e8f0; outline:none; }
+  .ai-input button { background:#10b981; color:#000; border:none; padding:10px 16px; cursor:pointer; font-weight:bold; }
 </style>
 </head>
 <body>
 
-<div id="loginScreen" class="login-wrap">
-  <div class="login-card">
-    <div class="row-inline" style="justify-content:space-between;margin-bottom:16px;">
-      <div class="brand">
-        <div class="brand-badge" id="loginLogoBadge">م</div>
-        <div>
-          <h2 style="margin:0;font-size:19px;">منصة إدارة التجارة والمحاسبة</h2>
-          <div class="muted">لوحة الربح • المتجر • شركات الشحن • الإعلانات • المحفظة</div>
-        </div>
-      </div>
-      <button type="button" class="secondary sm" id="loginLangBtn" onclick="toggleLang()">English</button>
-    </div>
+<!-- Sidebar -->
+<aside class="sidebar">
+  <div class="logo">⚡ متجري</div>
+  <div class="nav-item active" onclick="showPage('dashboard')"><span class="icon">📊</span> لوحة التحكم</div>
+  <div class="nav-item" onclick="showPage('orders')"><span class="icon">📦</span> الطلبات</div>
+  <div class="nav-item" onclick="showPage('products')"><span class="icon">🛍️</span> المنتجات</div>
+  <div class="nav-item" onclick="showPage('inventory')"><span class="icon">🏪</span> المخزون</div>
+  <div class="nav-item" onclick="showPage('customers')"><span class="icon">👥</span> العملاء</div>
+  <div class="nav-item" onclick="showPage('wallet')"><span class="icon">💰</span> المحفظة</div>
+  <div class="nav-item" onclick="showPage('integrations')"><span class="icon">🔗</span> التكاملات</div>
+  <div class="nav-item" onclick="showPage('settings')"><span class="icon">⚙️</span> الإعدادات</div>
+</aside>
 
-    <div class="auth-switch">
-      <button type="button" id="modeLoginBtn" onclick="setAuthMode('login')">تسجيل الدخول</button>
-      <button type="button" id="modeRegisterBtn" class="secondary" onclick="setAuthMode('register')">إنشاء حساب جديد</button>
-    </div>
+<!-- Main -->
+<main class="main" id="main"></main>
 
-    <form id="loginForm">
-      <div class="field"><label>اسم المستخدم</label><input type="text" id="loginUser" required placeholder="owner / partner / confirm / ship" /></div>
-      <div class="field"><label>كلمة المرور</label><input type="password" id="loginPass" required placeholder="••••" /></div>
-      <button type="submit" style="width:100%;padding:11px;">تسجيل الدخول</button>
-    </form>
-
-    <form id="registerForm" style="display:none;">
-      <div class="field"><label>الاسم الكامل / Full Name</label><input type="text" id="regName" required /></div>
-      <div class="field"><label>اسم المستخدم / Username</label><input type="text" id="regUser" required /></div>
-      <div class="field"><label>كلمة المرور / Password</label><input type="password" id="regPass" required /></div>
-      <div class="field"><label>الدور / Role</label>
-        <select id="regRole">
-          <option value="owner">مدير متجر (Owner)</option>
-          <option value="partner">شريك (Partner)</option>
-          <option value="confirmation">تأكيد طلبات (Confirmation)</option>
-          <option value="shipping">شحن ومخزون (Shipping)</option>
-        </select>
-      </div>
-      <button type="submit" class="success" style="width:100%;padding:11px;">إنشاء الحساب والدخول</button>
-    </form>
-
-    <hr />
-    <div class="muted" style="line-height:1.7;">
-      <strong>حسابات جاهزة / Demo Accounts:</strong><br/>
-      Owner: <code>owner</code> / <code>1234</code> • Partner: <code>partner</code> / <code>1234</code><br/>
-      Confirmation: <code>confirm</code> / <code>1234</code> • Shipping: <code>ship</code> / <code>1234</code>
-    </div>
+<!-- AI Chat -->
+<div class="ai-box">
+  <div class="ai-header">🤖 المساعد الذكي</div>
+  <div class="ai-messages" id="aiMessages">
+    <div class="ai-msg bot">أهلاً! جرّب تكتب:</div>
+    <div class="ai-msg bot">"ضيف منتج تيشيرت بسعر 450 جنيه"</div>
+    <div class="ai-msg bot">"إيه أعلى منتج مبيعاً؟"</div>
+  </div>
+  <div class="ai-input">
+    <input type="text" id="aiInput" placeholder="اكتب أمر..." onkeydown="if(event.key==='Enter') sendAI()">
+    <button onclick="sendAI()">إرسال</button>
   </div>
 </div>
 
-<div id="appShell" style="display:none;">
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-badge" id="hdrLogoBadge">م</div>
-      <div>
-        <div style="font-weight:800;font-size:15px;" id="storeNameHdr">متجر النخبة للإلكترونيات</div>
-        <div class="row-inline" style="margin-top:3px;">
-          <span class="pill" id="currentUserPill"></span>
-          <span class="pill" id="walletHdrPill"></span>
-          <span class="pill sim" id="modePill"></span>
-        </div>
-      </div>
-    </div>
-    <div class="top-actions">
-      <button class="secondary sm" id="langToggleBtn" onclick="toggleLang()">🌐 English</button>
-      <button class="secondary sm" id="themeToggleBtn" onclick="toggleThemeMode()">☀️ الوضع الفاتح</button>
-      <button class="secondary sm" onclick="exportJSON()">JSON ⬇</button>
-      <label class="secondary sm" style="cursor:pointer;display:inline-flex;align-items:center;">
-        JSON ⬆
-        <input type="file" id="importJsonInput" accept=".json" style="display:none;" onchange="importJSON(event)" />
-      </label>
-      <button class="danger sm" id="logoutBtn" onclick="authLogout()">خروج</button>
-    </div>
-  </header>
-
-  <main class="container">
-    <nav class="tabs" id="navTabs"></nav>
-    <div id="tabContent"></div>
-  </main>
-
-  <button type="button" class="wa-float" onclick="openFloatingWhatsAppModal()" id="waFloatBtn">💬 واتساب</button>
-</div>
-
-<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
-  <div class="modal" id="modalBox"></div>
-</div>
-<div class="toast" id="toastBox"></div>
-
 <script>
-const STORAGE_KEY = "ecom_bosta_suite_v6";
-let state = loadState();
-let sessionUserId = null;
-let activeTab = "dashboard";
-let storeSubTab = "products";
-let periodFilter = "all";
-let orderStatusFilter = "ALL";
-let orderSearch = "";
-
-const PLANS = [
-  { id: "free", nameAr: "الباقة المجانية / التجريبية", nameEn: "Starter / Free", price: 0, perOrderFee: 5, ordersLimit: "حتى 50 أوردر/شهر", descAr: "مناسبة للبداية وتجربة النظام مع تكلفة 5 ج.م لكل أوردر." },
-  { id: "growth", nameAr: "باقة النمو (Growth)", nameEn: "Growth Plan", price: 499, perOrderFee: 2, ordersLimit: "حتى 500 أوردر/شهر", descAr: "أولوية الربط مع شركات الشحن والإعلانات وتكلفة مخفضة 2 ج.م للأوردر." },
-  { id: "pro", nameAr: "باقة المحترفين (Pro)", nameEn: "Pro Plan", price: 999, perOrderFee: 0, ordersLimit: "أوردرات غير محدودة", descAr: "بدون تكلفة إضافية على الأوردر + دعم كامل وتقارير متقدمة للشركاء." }
-];
-
-const I18N = {
-  ar: {
-    tabs: {
-      dashboard: "📊 لوحة الربح",
-      storefront: "🛍️ المتجر",
-      orders: "📦 الطلبات",
-      products: "🏷️ المنتجات والمخزون",
-      expenses: "💸 المصاريف",
-      ads: "📣 الإعلانات",
-      wallet: "💳 المحفظة والباقات",
-      partners: "🤝 الشركاء",
-      integrations: "⚙️ الإعدادات",
-      team: "👥 الفريق والرقابة"
-    },
-    lightBtn: "☀️ الوضع الفاتح", darkBtn: "🌙 الدارك مود", langBtn: "🌐 English",
-    logout: "خروج", waFloat: "💬 واتساب", simMode: "وضع المحاكاة (Simulation)", liveMode: "الوضع الحقيقي (Live API)"
+// ============ MOCK DATA ============
+const data = {
+  stats: {
+    orders: 1247,
+    revenue: 287450,
+    profit: 89420,
+    pending: 43
   },
-  en: {
-    tabs: {
-      dashboard: "📊 Profit Dashboard",
-      storefront: "🛍️ Storefront",
-      orders: "📦 Orders",
-      products: "🏷️ Products & Stock",
-      expenses: "💸 Expenses",
-      ads: "📣 Ads & Campaigns",
-      wallet: "💳 Wallet & Plans",
-      partners: "🤝 Partners",
-      integrations: "⚙️ Settings",
-      team: "👥 Team & Audit"
-    },
-    lightBtn: "☀️ Light Mode", darkBtn: "🌙 Dark Mode", langBtn: "🌐 عربي",
-    logout: "Logout", waFloat: "💬 WhatsApp", simMode: "Simulation Mode", liveMode: "Live API Mode"
-  }
+  orders: [
+    {id:'#1042', customer:'أحمد محمد', phone:'01012345678', total:850, status:'pending', source:'فيسبوك', date:'2025-01-15'},
+    {id:'#1041', customer:'سارة علي', phone:'01123456789', total:1200, status:'confirmed', source:'تيك توك', date:'2025-01-15'},
+    {id:'#1040', customer:'محمد حسن', phone:'01234567890', total:450, status:'shipped', source:'جوجل', date:'2025-01-14'},
+    {id:'#1039', customer:'نورا أحمد', phone:'01112223334', total:2300, status:'delivered', source:'فيسبوك', date:'2025-01-14'},
+    {id:'#1038', customer:'خالد سعيد', phone:'01555666777', total:600, status:'returned', source:'إنستجرام', date:'2025-01-13'},
+    {id:'#1037', customer:'منى إبراهيم', phone:'01666777888', total:950, status:'pending', source:'فيسبوك', date:'2025-01-13'}
+  ],
+  products: [
+    {id:1, name:'تيشيرت أوفر سايز', price:450, stock:34, image:'👕'},
+    {id:2, name:'بنطلون جينز', price:650, stock:12, image:'👖'},
+    {id:3, name:'هودي رمادي', price:850, stock:0, image:'🧥'},
+    {id:4, name:'حذاء رياضي', price:1200, stock:8, image:'👟'},
+    {id:5, name:'كاب أسود', price:200, stock:56, image:'🧢'},
+    {id:6, name:'ساعة ذكية', price:1800, stock:5, image:'⌚'}
+  ],
+  wallet: { balance: 428.50, messages: 52, aiCredits: 30 }
 };
 
-function t(key) { const lang = state.settings?.lang || "ar"; return I18N[lang]?.[key] || I18N.ar[key] || key; }
-function tTab(tabKey) { const lang = state.settings?.lang || "ar"; return I18N[lang]?.tabs?.[tabKey] || I18N.ar.tabs[tabKey] || tabKey; }
+const statusLabels = {pending:'قيد الانتظار', confirmed:'مؤكد', shipped:'تم الشحن', delivered:'تم التسليم', returned:'مرتجع'};
 
-function applyLangAndTheme() {
-  const lang = state.settings?.lang || "ar";
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  const isLight = state.settings?.theme === "light";
-  document.body.classList.toggle("light-mode", isLight);
-  const themeBtn = document.getElementById("themeToggleBtn");
-  if (themeBtn) themeBtn.textContent = isLight ? t("darkBtn") : t("lightBtn");
-  const langBtn = document.getElementById("langToggleBtn");
-  if (langBtn) langBtn.textContent = t("langBtn");
-  const loginLangBtn = document.getElementById("loginLangBtn");
-  if (loginLangBtn) loginLangBtn.textContent = lang === "ar" ? "English" : "عربي";
-  const logoutBtn = document.getElementById("logoutBtn");
-  if (logoutBtn) logoutBtn.textContent = t("logout");
-  const waBtn = document.getElementById("waFloatBtn");
-  if (waBtn) waBtn.textContent = t("waFloat");
-}
-
-function toggleLang() { state.settings.lang = (state.settings.lang || "ar") === "ar" ? "en" : "ar"; saveState(); applyLangAndTheme(); renderApp(); }
-function toggleThemeMode() { state.settings.theme = state.settings.theme === "light" ? "dark" : "light"; saveState(); applyLangAndTheme(); }
-function setAuthMode(mode) {
-  const isReg = mode === "register";
-  document.getElementById("loginForm").style.display = isReg ? "none" : "block";
-  document.getElementById("registerForm").style.display = isReg ? "block" : "none";
-  document.getElementById("modeLoginBtn").className = isReg ? "secondary" : "";
-  document.getElementById("modeRegisterBtn").className = isReg ? "" : "secondary";
-}
-
-function uid(prefix = "id") { return prefix + "_" + Math.random().toString(36).slice(2, 9); }
-function todayStr() { return new Date().toISOString().slice(0, 10); }
-function daysAgoStr(days) { const d = new Date(); d.setDate(d.getDate() - days); return d.toISOString().slice(0, 10); }
-function fmtEGP(n) {
-  const num = Number(n) || 0;
-  const suffix = (state.settings?.lang || "ar") === "ar" ? " ج.م" : " EGP";
-  return num.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + suffix;
-}
-function showToast(msg) {
-  const el = document.getElementById("toastBox");
-  el.textContent = msg;
-  el.classList.add("show");
-  clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => el.classList.remove("show"), 3200);
-}
-
-function renderBrandLogo() {
-  const name = state.store?.name || "متجر";
-  const logo = state.store?.logo || "";
-  const inner = logo ? `<img src="${logo}" alt="${name}" />` : (name.trim().charAt(0) || "م");
-  const hdrBadge = document.getElementById("hdrLogoBadge");
-  const loginBadge = document.getElementById("loginLogoBadge");
-  if (hdrBadge) hdrBadge.innerHTML = inner;
-  if (loginBadge) loginBadge.innerHTML = inner;
-}
-
-function createInitialState() {
-  const d0 = "2026-11-01", dMid = "2026-12-01", dToday = todayStr();
-  return {
-    store: {
-      id: "store_main",
-      name: "متجر النخبة للإلكترونيات",
-      logo: "",
-      tagline: "أفضل الإكسسوارات والتقنيات الذكية مع الدفع عند الاستلام لجميع المحافظات",
-      brandColor: "#2563eb",
-      defaultShippingRate: 70
-    },
-    wallet: {
-      balance: 1200,
-      billingMode: "plan_and_per_order", // "per_order" | "plan" | "plan_and_per_order"
-      activePlanId: "free",
-      perOrderFee: 5,
-      transactions: [
-        { id: "w_1", date: dToday, type: "deposit", amount: 1200, note: "رصيد افتتاحي للمحفظة" }
-      ]
-    },
-    members: [
-      { id: "u_owner", name: "جمال (المؤسس)", username: "owner", password: "1234", role: "owner", active: true },
-      { id: "u_partner", name: "شريك الأعمال", username: "partner", password: "1234", role: "partner", active: true },
-      { id: "u_confirm", name: "مسؤول التأكيد", username: "confirm", password: "1234", role: "confirmation", active: true },
-      { id: "u_ship", name: "مسؤول الشحن", username: "ship", password: "1234", role: "shipping", active: true }
-    ],
-    settings: {
-      lang: "ar", theme: "dark", simulationMode: true, supportWhatsAppPhone: "201000000000",
-      shippingCarrier: {
-        provider: "Bosta", // "Bosta" | "J&T" | "Aramex" | "Mylerz"
-        apiKey: "BOSTA_SANDBOX_KEY_DEMO",
-        env: "sandbox",
-        defaultShippingRate: 70,
-        defaultDelayDays: 3,
-        cityDelayThresholds: { "القاهرة": 2, "الجيزة": 2, "الإسكندرية": 3, "الغربية": 3, "الدقهلية": 3 }
-      },
-      adConnections: {
-        tiktok: { connected: true, accountId: "TT-ACT-101", pixelId: "TT-PX-88", token: "" },
-        meta: { connected: true, accountId: "META-ACT-202", pixelId: "FB-PX-99", token: "" },
-        google: { connected: true, accountId: "GGL-ADS-303", pixelId: "AW-77", token: "" },
-        snapchat: { connected: false, accountId: "", pixelId: "", token: "" }
-      }
-    },
-    products: [
-      { id: "p_hdd", name: "هارد خارجي 4TB", description: "هارد محمول فائق السرعة 4 تيرابايت لحفظ كل ملفاتك وألعابك بأمان تام.", landingHeadline: "مساحة 4 تيرابايت في جيبك — احفظ كل ملفاتك بدون قلق!", image: "", sku: "HDD-4TB", cogs: 1850, packaging: 35, price: 2450, stock: 18 },
-      { id: "p_usb", name: "فلاشة Type-C / USB 2TB", description: "فلاشة مزدوجة للموبايل واللاب توب بسعة 2 تيرابايت لنقل الفيديوهات والصور في ثوانٍ.", landingHeadline: "انقل صورك وفيديوهاتك في ثواني!", image: "", sku: "FL-2TB", cogs: 420, packaging: 15, price: 750, stock: 4 },
-      { id: "p_band", name: "سوار لياقة بدون شاشة", description: "سوار ذكي بدون شاشة لمتابعة النوم والنشاط والنبض ببطارية تدوم حتى أسبوعين.", landingHeadline: "راقب صحتك ونومك بدقة بدون إزعاج الإشعارات!", image: "", sku: "BND-01", cogs: 310, packaging: 15, price: 620, stock: 25 }
-    ],
-    orders: [
-      { id: "ORD-1001", createdAt: d0, customerName: "محمود حسن", phone: "01012345678", governorate: "القاهرة", address: "مدينة نصر", source: "صفحة هبوط", status: "تم التسليم", waybill: "BST-900101", items: [{ productId: "p_hdd", qty: 1, unitPrice: 2450 }], returnReceivedAtWarehouse: false, shippingDetails: { bostaShippingCost: 85, codAmount: 2450 } },
-      { id: "ORD-1002", createdAt: dMid, customerName: "سارة إبراهيم", phone: "01198765432", governorate: "الجيزة", address: "الدقي", source: "المتجر الإلكتروني", status: "مرتجع", waybill: "BST-900102", items: [{ productId: "p_usb", qty: 1, unitPrice: 750 }], returnReceivedAtWarehouse: false, shippingDetails: { bostaShippingCost: 65, returnFee: 55, codAmount: 750 } },
-      { id: "ORD-1003", createdAt: daysAgoStr(5), customerName: "كريم عادل", phone: "01255443322", governorate: "الغربية", address: "طنطا", source: "صفحة هبوط", status: "قيد الشحن", waybill: "BST-900103", items: [{ productId: "p_band", qty: 2, unitPrice: 620 }], returnReceivedAtWarehouse: false, shippingDetails: { bostaShippingCost: 78, codAmount: 1240 } },
-      { id: "ORD-1004", createdAt: dToday, customerName: "نادية سمير", phone: "01511223344", governorate: "الإسكندرية", address: "سموحة", source: "المتجر الإلكتروني", status: "قيد الشحن", waybill: "BST-900104", items: [{ productId: "p_usb", qty: 1, unitPrice: 750 }], returnReceivedAtWarehouse: false, shippingDetails: { bostaShippingCost: 75, codAmount: 750 } }
-    ],
-    expenses: [
-      { id: "exp_1", date: d0, category: "أدوات واشتراكات", amount: 650, note: "استضافة وأدوات تشغيل" },
-      { id: "exp_2", date: dToday, category: "تغليف", amount: 300, note: "كراتين وبابلز تغليف" },
-      { id: "exp_3", date: dToday, category: "شحن بضاعة", amount: 450, note: "شحن دفعة بضاعة للمخزن" }
-    ],
-    adSpendLogs: [
-      { id: "ad_1", syncKey: "Meta|CMP_HDD|2026-12-10", platform: "Meta (فيسبوك + إنستجرام)", campaign: "حملة هارد 4TB", productId: "p_hdd", date: "2026-12-10", amount: 900 },
-      { id: "ad_2", syncKey: "TikTok|CMP_USB|2026-12-11", platform: "TikTok", campaign: "فيديو فلاشة 2TB", productId: "p_usb", date: "2026-12-11", amount: 650 },
-      { id: "ad_3", syncKey: "Google|CMP_GGL|2026-12-11", platform: "Google Ads", campaign: "بحث جوجل تخزين", productId: "p_hdd", date: "2026-12-11", amount: 400 }
-    ],
-    campaigns: [
-      { id: "CMP-101", name: "حملة سمارت باند - مصر", platform: "Meta (فيسبوك + إنستجرام)", productId: "p_band", dailyBudget: 350, headline: "الدفع عند الاستلام + شحن لباب البيت", status: "نشط", createdAt: dToday },
-      { id: "CMP-102", name: "حملة فلاشة 2TB - تيك توك", platform: "TikTok", productId: "p_usb", dailyBudget: 250, headline: "انقل ملفاتك في ثواني", status: "نشط", createdAt: dToday }
-    ],
-    partners: [
-      { id: "u_owner", name: "جمال (المؤسس)", sharePct: 60 },
-      { id: "u_partner", name: "شريك الأعمال", sharePct: 40 }
-    ],
-    partnerLedgers: [
-      { id: "pl_1", date: d0, partnerId: "u_owner", type: "capital_repayable", amount: 15000 },
-      { id: "pl_2", date: dMid, partnerId: "u_partner", type: "withdrawal", amount: 400 }
-    ]
-  };
-}
-
-function loadState() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) { const init = createInitialState(); localStorage.setItem(STORAGE_KEY, JSON.stringify(init)); return init; }
-    return JSON.parse(raw);
-  } catch { return createInitialState(); }
-}
-function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
-function getCurrentUser() { return state.members.find(m => m.id === sessionUserId && m.active) || null; }
-
-document.getElementById("loginForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const u = document.getElementById("loginUser").value.trim();
-  const p = document.getElementById("loginPass").value;
-  const found = state.members.find(m => m.username === u && m.password === p);
-  if (!found || !found.active) { showToast("بيانات الدخول غير صحيحة"); return; }
-  sessionUserId = found.id;
-  activeTab = (found.role === "confirmation" || found.role === "shipping") ? "orders" : "dashboard";
-  saveState(); renderApp();
-});
-document.getElementById("registerForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const name = document.getElementById("regName").value.trim();
-  const username = document.getElementById("regUser").value.trim();
-  const password = document.getElementById("regPass").value;
-  const role = document.getElementById("regRole").value;
-  if (state.members.some(m => m.username === username)) { showToast("اسم المستخدم مستخدم بالفعل"); return; }
-  const m = { id: uid("u"), name, username, password, role, active: true };
-  state.members.push(m);
-  if (role === "partner") state.partners.push({ id: m.id, name, sharePct: 0 });
-  sessionUserId = m.id;
-  activeTab = (role === "confirmation" || role === "shipping") ? "orders" : "dashboard";
-  saveState(); renderApp();
-});
-function authLogout() { sessionUserId = null; document.getElementById("appShell").style.display = "none"; document.getElementById("loginScreen").style.display = "grid"; }
-
-function allowedTabsForRole(role) {
-  if (role === "owner") return ["dashboard", "storefront", "orders", "products", "expenses", "ads", "wallet", "partners", "integrations", "team"];
-  if (role === "partner") return ["dashboard", "storefront", "orders", "products", "expenses", "ads", "wallet", "partners"];
-  if (role === "confirmation") return ["orders"];
-  if (role === "shipping") return ["orders", "products"];
-  return ["orders"];
-}
-
-function inPeriod(dateStr) {
-  if (!dateStr || periodFilter === "all") return true;
-  const d = new Date(dateStr + "T00:00:00");
-  const now = new Date();
-  const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  if (periodFilter === "today") return d >= startToday;
-  if (periodFilter === "7d") { const s = new Date(startToday); s.setDate(s.getDate() - 6); return d >= s; }
-  if (periodFilter === "month") return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
-  return true;
-}
-function orderAgeDays(dateStr) {
-  if (!dateStr) return 0;
-  const start = new Date(dateStr + "T00:00:00");
-  const now = new Date();
-  const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  return Math.max(0, Math.floor((todayMid - start) / 86400000));
-}
-function isOrderDelayed(order) {
-  if (!["مؤكد", "قيد الشحن"].includes(order.status)) return false;
-  const th = state.settings.shippingCarrier?.cityDelayThresholds || {};
-  const limit = th[order.governorate] !== undefined ? Number(th[order.governorate]) : Number(state.settings.shippingCarrier?.defaultDelayDays ?? 3);
-  return orderAgeDays(order.createdAt) >= limit;
-}
-function getOrderCodAmount(order) {
-  return Number(order.shippingDetails?.codAmount) || (order.items || []).reduce((s, it) => s + ((Number(it.unitPrice) || 0) * (Number(it.qty) || 1)), 0);
-}
-function getEffectiveOrderShippingCost(order) {
-  const sd = order.shippingDetails || {};
-  if (order.status === "مرتجع") return Number(sd.returnFee) || 0;
-  return Number(sd.bostaShippingCost) || Number(sd.estimatedShipping) || Number(state.settings.shippingCarrier?.defaultShippingRate) || 70;
-}
-function getOrderMetrics(order) {
-  let revenue = 0, cogs = 0, packaging = 0;
-  for (const it of (order.items || [])) {
-    const prod = state.products.find(p => p.id === it.productId);
-    const qty = Number(it.qty) || 1;
-    revenue += (Number(it.unitPrice) || 0) * qty;
-    cogs += (prod ? (Number(prod.cogs) || 0) : 0) * qty;
-    packaging += (prod ? (Number(prod.packaging) || 0) : 0) * qty;
-  }
-  const shipCost = getEffectiveOrderShippingCost(order);
-  if (order.status === "تم التسليم") return { recognizedRevenue: revenue, cogsCost: cogs, packagingCost: packaging, shippingCost: shipCost, returnLoss: 0, netProfit: revenue - (cogs + packaging + shipCost) };
-  if (order.status === "مرتجع") return { recognizedRevenue: 0, cogsCost: 0, packagingCost: 0, shippingCost: 0, returnLoss: shipCost, netProfit: -shipCost };
-  return { recognizedRevenue: 0, cogsCost: 0, packagingCost: 0, shippingCost: 0, returnLoss: 0, netProfit: 0 };
-}
-
-function computeAnalytics() {
-  const filteredOrders = state.orders.filter(o => inPeriod(o.createdAt));
-  const manualExpenses = state.expenses.filter(e => inPeriod(e.date)).reduce((s, e) => s + (Number(e.amount) || 0), 0);
-  const adExpenses = state.adSpendLogs.filter(a => inPeriod(a.date)).reduce((s, a) => s + (Number(a.amount) || 0), 0);
-  const totalExpenses = manualExpenses + adExpenses;
-
-  let deliveredCount = 0, returnedCount = 0, inTransitCount = 0, newCount = 0;
-  let recognizedRevenue = 0, totalCogs = 0, totalPackaging = 0, totalShipping = 0, totalReturnLoss = 0, grossOrderProfit = 0;
-
-  for (const o of filteredOrders) {
-    if (o.status === "تم التسليم") deliveredCount++;
-    else if (o.status === "مرتجع") returnedCount++;
-    else if (o.status === "قيد الشحن") inTransitCount++;
-    else if (o.status === "جديد") newCount++;
-
-    const m = getOrderMetrics(o);
-    recognizedRevenue += m.recognizedRevenue;
-    totalCogs += m.cogsCost;
-    totalPackaging += m.packagingCost;
-    totalShipping += m.shippingCost;
-    totalReturnLoss += m.returnLoss;
-    grossOrderProfit += m.netProfit;
-  }
-
-  const netProfitAfterExpenses = grossOrderProfit - totalExpenses;
-  const settled = deliveredCount + returnedCount;
-  const deliveryRate = settled > 0 ? ((deliveredCount / settled) * 100).toFixed(1) : "0.0";
-  return { deliveredCount, returnedCount, inTransitCount, newCount, deliveryRate, recognizedRevenue, totalCogs, totalPackaging, totalShipping, totalReturnLoss, manualExpenses, adExpenses, totalExpenses, netProfitAfterExpenses };
-}
-
-function computeShippingLiveTracker() {
-  const outForDelivery = state.orders.filter(o => o.status === "قيد الشحن").length;
-  const successfulOrders = state.orders.filter(o => o.status === "تم التسليم").length;
-  const unsuccessfulOrders = state.orders.filter(o => o.status === "مرتجع").length;
-  const returningToYou = state.orders.filter(o => o.status === "مرتجع" && !o.returnReceivedAtWarehouse).length;
-  const delayedOrders = state.orders.filter(o => isOrderDelayed(o)).length;
-  const expectedCodToday = state.orders.filter(o => ["قيد الشحن", "مؤكد"].includes(o.status) && o.createdAt === todayStr()).reduce((s, o) => s + getOrderCodAmount(o), 0);
-  const cashCollected = state.orders.filter(o => o.status === "تم التسليم").reduce((s, o) => s + getOrderCodAmount(o), 0);
-  const settled = successfulOrders + unsuccessfulOrders;
-  const successRatePct = settled > 0 ? ((successfulOrders / settled) * 100).toFixed(0) : "0";
-  return { outForDelivery, successfulOrders, successRatePct, unsuccessfulOrders, returningToYou, delayedOrders, expectedCodToday, cashCollected };
-}
-
-function renderApp() {
-  const user = getCurrentUser();
-  if (!user) { document.getElementById("appShell").style.display = "none"; document.getElementById("loginScreen").style.display = "grid"; applyLangAndTheme(); renderBrandLogo(); return; }
-  document.getElementById("loginScreen").style.display = "none";
-  document.getElementById("appShell").style.display = "block";
-  applyLangAndTheme();
-  renderBrandLogo();
-
-  document.getElementById("storeNameHdr").textContent = state.store.name;
-  document.getElementById("currentUserPill").textContent = `${user.name} (${user.role})`;
-  const wPill = document.getElementById("walletHdrPill");
-  if (wPill) wPill.textContent = `💳 ${fmtEGP(state.wallet?.balance || 0)}`;
-  const modePill = document.getElementById("modePill");
-  modePill.textContent = state.settings.simulationMode ? t("simMode") : t("liveMode");
-  modePill.className = state.settings.simulationMode ? "pill sim" : "pill live";
-
-  const allowed = allowedTabsForRole(user.role);
-  if (!allowed.includes(activeTab)) activeTab = allowed[0];
-
-  document.getElementById("navTabs").innerHTML = allowed.map(tb =>
-    `<button class="tab-btn ${activeTab === tb ? "active" : ""}" onclick="activeTab='${tb}';renderApp();">${tTab(tb)}</button>`
-  ).join("");
-
-  const content = document.getElementById("tabContent");
-  if (activeTab === "dashboard") content.innerHTML = renderDashboard();
-  else if (activeTab === "storefront") content.innerHTML = renderStorefrontTab();
-  else if (activeTab === "orders") content.innerHTML = renderOrdersTab();
-  else if (activeTab === "products") content.innerHTML = renderProductsTab();
-  else if (activeTab === "expenses") content.innerHTML = renderExpensesTab();
-  else if (activeTab === "ads") content.innerHTML = renderAdsTab();
-  else if (activeTab === "wallet") content.innerHTML = renderWalletTab();
-  else if (activeTab === "partners") content.innerHTML = renderPartnersTab();
-  else if (activeTab === "integrations") content.innerHTML = renderIntegrationsTab();
-  else if (activeTab === "team") content.innerHTML = renderTeamTab();
-}
-
-function renderShippingLiveCards() {
-  const b = computeShippingLiveTracker();
-  const isAr = (state.settings?.lang || "ar") === "ar";
-  const provider = state.settings.shippingCarrier?.provider || "Bosta";
-  return `
-    <div class="card" style="margin-bottom:16px;">
-      <div class="section-hdr" style="margin-bottom:12px;">
-        <div class="row-inline"><span class="live-dot"></span><strong style="font-size:15px;">${isAr ? `تتبع الشحن الفوري (${provider})` : `Live Carrier Tracker (${provider})`}</strong></div>
-        <div class="row-inline">
-          <button class="sm secondary" onclick="openDelayRulesModal()">${isAr ? "ضبط مدن التأخير" : "Delay Cities"}</button>
-          <button class="sm secondary" onclick="saveState();showToast('Updated');renderApp();">${isAr ? "مزامنة فورية" : "Sync Now"}</button>
-        </div>
-      </div>
-      <div class="grid-6" style="margin-bottom:0;">
-        <div class="bosta-card" onclick="orderStatusFilter='قيد الشحن';activeTab='orders';renderApp();"><div class="card-title">${isAr ? "متجه للعميل" : "Out for Delivery"}</div><div class="card-val info-txt">${b.outForDelivery}</div></div>
-        <div class="bosta-card" onclick="orderStatusFilter='تم التسليم';activeTab='orders';renderApp();"><div class="card-title">${isAr ? "الأوردرات الناجحة" : "Delivered"}</div><div class="card-val pos">${b.successfulOrders} (${b.successRatePct}%)</div></div>
-        <div class="bosta-card" onclick="orderStatusFilter='مرتجع';activeTab='orders';renderApp();"><div class="card-title">${isAr ? "الأوردرات غير الناجحة" : "Returned"}</div><div class="card-val neg">${b.unsuccessfulOrders}</div></div>
-        <div class="bosta-card" onclick="orderStatusFilter='مرتجع';activeTab='orders';renderApp();"><div class="card-title">${isAr ? "متجه إليك" : "Returning"}</div><div class="card-val warn-txt">${b.returningToYou}</div></div>
-        <div class="bosta-card" onclick="orderStatusFilter='DELAYED';activeTab='orders';renderApp();"><div class="card-title">${isAr ? "أوردرات متأخرة" : "Delayed"}</div><div class="card-val neg">${b.delayedOrders}</div></div>
-        <div class="bosta-card" onclick="orderStatusFilter='قيد الشحن';activeTab='orders';renderApp();"><div class="card-title">${isAr ? "التحصيل المتوقع اليوم" : "Expected COD"}</div><div class="card-val info-txt">${fmtEGP(b.expectedCodToday)}</div></div>
-      </div>
-      <div class="row-inline" style="margin-top:12px;justify-content:space-between;border-top:1px solid var(--border);padding-top:10px;">
-        <span class="muted">${isAr ? "سعر الشحن الافتراضي للمتجر:" : "Default store shipping:"} <strong>${fmtEGP(state.settings.shippingCarrier?.defaultShippingRate || 70)}</strong></span>
-        <div><strong>${isAr ? "تحصيل نقدي محصّل:" : "Cash Collected:"}</strong> <span class="pos" style="font-weight:800;">${fmtEGP(b.cashCollected)}</span></div>
-      </div>
-    </div>
-  `;
+// ============ PAGES ============
+function showPage(page) {
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  event.target.closest('.nav-item').classList.add('active');
+  
+  const main = document.getElementById('main');
+  const pages = { dashboard: renderDashboard, orders: renderOrders, products: renderProducts,
+                  inventory: renderInventory, customers: renderCustomers, wallet: renderWallet,
+                  integrations: renderIntegrations, settings: renderSettings };
+  main.innerHTML = pages[page]();
 }
 
 function renderDashboard() {
-  const a = computeAnalytics();
-  const isAr = (state.settings?.lang || "ar") === "ar";
-  const netCls = a.netProfitAfterExpenses >= 0 ? "pos" : "neg";
-  const cogsAndPack = a.totalCogs + a.totalPackaging;
-  const shipAndRet = a.totalShipping + a.totalReturnLoss;
-  const netPos = Math.max(0, a.netProfitAfterExpenses);
-  const maxBar = Math.max(1, a.recognizedRevenue, cogsAndPack, shipAndRet, a.totalExpenses, netPos);
-  const bars = [
-    { lbl: isAr ? "المبيعات" : "Revenue", val: a.recognizedRevenue, color: "#10b981" },
-    { lbl: isAr ? "البضاعة" : "COGS", val: cogsAndPack, color: "#3b82f6" },
-    { lbl: isAr ? "الشحن والمرتجع" : "Shipping", val: shipAndRet, color: "#ef4444" },
-    { lbl: isAr ? "المصاريف والإعلانات" : "Expenses/Ads", val: a.totalExpenses, color: "#f59e0b" },
-    { lbl: isAr ? "صافي الربح" : "Net Profit", val: netPos, color: "#8b5cf6" }
-  ];
-
-  const totalOutflow = Math.max(1, cogsAndPack + shipAndRet + a.adExpenses + a.manualExpenses);
-  const p1 = (cogsAndPack / totalOutflow) * 100, p2 = p1 + (shipAndRet / totalOutflow) * 100, p3 = p2 + (a.adExpenses / totalOutflow) * 100;
-  const donutCostsBg = `conic-gradient(#3b82f6 0% ${p1}%, #ef4444 ${p1}% ${p2}%, #f59e0b ${p2}% ${p3}%, #6366f1 ${p3}% 100%)`;
-
-  const totalOrd = Math.max(1, a.deliveredCount + a.returnedCount + a.inTransitCount + a.newCount);
-  const o1 = (a.deliveredCount / totalOrd) * 100, o2 = o1 + (a.inTransitCount / totalOrd) * 100, o3 = o2 + (a.returnedCount / totalOrd) * 100;
-  const donutOrdersBg = `conic-gradient(#10b981 0% ${o1}%, #3b82f6 ${o1}% ${o2}%, #ef4444 ${o2}% ${o3}%, #94a3b8 ${o3}% 100%)`;
-
   return `
-    ${renderShippingLiveCards()}
-    <div class="section-hdr">
-      <h2>${isAr ? "لوحة الربح الرئيسية" : "Main Profit Dashboard"}</h2>
-      <div class="row-inline">
-        ${[["all", isAr ? "الكل" : "All"], ["today", isAr ? "اليوم" : "Today"], ["7d", isAr ? "7 أيام" : "7 Days"], ["month", isAr ? "هذا الشهر" : "This Month"]]
-          .map(([k, lbl]) => `<button class="sm ${periodFilter === k ? "" : "secondary"}" onclick="periodFilter='${k}';renderApp();">${lbl}</button>`).join("")}
+    <div class="header">
+      <h1>📊 لوحة التحكم</h1>
+      <div class="user-box"><div class="avatar">أ</div><div>أحمد - صاحب المتجر</div></div>
+    </div>
+    
+    <div class="stats">
+      <div class="stat-card">
+        <div class="label">إجمالي الطلبات</div>
+        <div class="value">${data.stats.orders.toLocaleString()}</div>
+        <div class="sub">+12% عن الشهر الماضي</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">الإيرادات</div>
+        <div class="value">${data.stats.revenue.toLocaleString()} ج</div>
+        <div class="sub">+8% نمو</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">صافي الأرباح</div>
+        <div class="value">${data.stats.profit.toLocaleString()} ج</div>
+        <div class="sub">بعد الشحن والإعلانات</div>
+      </div>
+      <div class="stat-card warn">
+        <div class="label">طلبات معلقة</div>
+        <div class="value">${data.stats.pending}</div>
+        <div class="sub">محتاجة تأكيد</div>
       </div>
     </div>
-
-    <div class="grid-4">
-      <div class="card"><div class="card-title">${isAr ? "صافي الربح النهائي" : "Net Profit"}</div><div class="card-val ${netCls}" style="font-size:24px;">${fmtEGP(a.netProfitAfterExpenses)}</div><div class="card-sub">${isAr ? "بعد خصم كافة التكاليف والإعلانات" : "After all costs & ads"}</div></div>
-      <div class="card"><div class="card-title">${isAr ? "الإيرادات المحققة" : "Delivered Revenue"}</div><div class="card-val pos">${fmtEGP(a.recognizedRevenue)}</div><div class="card-sub">${isAr ? "نسبة التسليم:" : "Delivery:"} ${a.deliveryRate}%</div></div>
-      <div class="card"><div class="card-title">${isAr ? "المصاريف والإعلانات" : "Expenses & Ads"}</div><div class="card-val warn-txt">${fmtEGP(a.totalExpenses)}</div><div class="card-sub">${isAr ? "إعلانات:" : "Ads:"} ${fmtEGP(a.adExpenses)} • ${isAr ? "مصاريف:" : "Ops:"} ${fmtEGP(a.manualExpenses)}</div></div>
-      <div class="card"><div class="card-title">${isAr ? "رصيد المحفظة" : "Wallet Balance"}</div><div class="card-val info-txt">${fmtEGP(state.wallet?.balance || 0)}</div><div class="card-sub">${isAr ? "للباقات والتكلفة لكل أوردر" : "Plans & per-order fee"}</div></div>
-    </div>
-
-    <div class="grid-3">
-      <div class="card">
-        <div class="card-title" style="font-weight:700;">${isAr ? "الرسم البياني للأداء المالي" : "Financial Bar Chart"}</div>
-        <div class="bar-chart">${bars.map(b => `<div class="bar-col"><div class="bar-num">${Math.round(b.val).toLocaleString()}</div><div class="bar-fill" style="height:${Math.max(8, Math.round((b.val / maxBar) * 135))}px;background:${b.color};"></div><div class="bar-lbl">${b.lbl}</div></div>`).join("")}</div>
+    
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">🔥 آخر الطلبات</div>
+        <button class="btn btn-outline" onclick="showPage('orders')">عرض الكل</button>
       </div>
-      <div class="card">
-        <div class="card-title" style="font-weight:700;">${isAr ? "دائرة توزيع التكاليف والمصاريف" : "Cost Breakdown Donut"}</div>
-        <div class="donut-wrap">
-          <div class="donut-ring" style="background:${donutCostsBg};"><div class="donut-hole">${fmtEGP(cogsAndPack + shipAndRet + a.totalExpenses)}</div></div>
-          <div class="legend-list">
-            <div class="legend-item"><span class="legend-dot" style="background:#3b82f6;"></span><span>${isAr ? "البضاعة والتغليف" : "COGS"}: <strong>${fmtEGP(cogsAndPack)}</strong></span></div>
-            <div class="legend-item"><span class="legend-dot" style="background:#ef4444;"></span><span>${isAr ? "الشحن والمرتجع" : "Shipping"}: <strong>${fmtEGP(shipAndRet)}</strong></span></div>
-            <div class="legend-item"><span class="legend-dot" style="background:#f59e0b;"></span><span>${isAr ? "الإعلانات" : "Ads"}: <strong>${fmtEGP(a.adExpenses)}</strong></span></div>
-            <div class="legend-item"><span class="legend-dot" style="background:#6366f1;"></span><span>${isAr ? "مصاريف تشغيلية" : "Ops"}: <strong>${fmtEGP(a.manualExpenses)}</strong></span></div>
+      <table>
+        <thead><tr><th>رقم الطلب</th><th>العميل</th><th>الإجمالي</th><th>الحالة</th><th>المصدر</th></tr></thead>
+        <tbody>
+          ${data.orders.slice(0,5).map(o => `
+            <tr>
+              <td><b>${o.id}</b></td>
+              <td>${o.customer}</td>
+              <td>${o.total} ج</td>
+              <td><span class="badge ${o.status}">${statusLabels[o.status]}</span></td>
+              <td>${o.source}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderOrders() {
+  return `
+    <div class="header">
+      <h1>📦 الطلبات</h1>
+      <button class="btn btn-primary">+ طلب جديد</button>
+    </div>
+    
+    <div class="filters">
+      <div class="filter active">الكل (${data.orders.length})</div>
+      <div class="filter">قيد الانتظار (${data.orders.filter(o=>o.status==='pending').length})</div>
+      <div class="filter">مؤكد (${data.orders.filter(o=>o.status==='confirmed').length})</div>
+      <div class="filter">تم الشحن (${data.orders.filter(o=>o.status==='shipped').length})</div>
+      <div class="filter">مرتجع (${data.orders.filter(o=>o.status==='returned').length})</div>
+    </div>
+    
+    <div class="panel">
+      <table>
+        <thead><tr><th>الطلب</th><th>العميل</th><th>الموبايل</th><th>الإجمالي</th><th>الحالة</th><th>المصدر</th><th>التاريخ</th></tr></thead>
+        <tbody>
+          ${data.orders.map(o => `
+            <tr>
+              <td><b>${o.id}</b></td>
+              <td>${o.customer}</td>
+              <td>${o.phone}</td>
+              <td><b>${o.total} ج</b></td>
+              <td><span class="badge ${o.status}">${statusLabels[o.status]}</span></td>
+              <td>${o.source}</td>
+              <td>${o.date}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderProducts() {
+  return `
+    <div class="header">
+      <h1>🛍️ المنتجات</h1>
+      <button class="btn btn-primary">+ منتج جديد</button>
+    </div>
+    
+    <div class="product-grid">
+      ${data.products.map(p => `
+        <div class="product-card">
+          <div class="product-img">${p.image}</div>
+          <div class="product-name">${p.name}</div>
+          <div class="product-price">${p.price} ج</div>
+          <div class="product-stock">${p.stock > 0 ? 'متوفر: ' + p.stock + ' قطعة' : '❌ نفذت الكمية'}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderInventory() {
+  return `
+    <div class="header"><h1>🏪 المخزون</h1></div>
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">مخزن رئيسي - القاهرة</div>
+        <button class="btn btn-outline">+ تحويل لمخزن آخر</button>
+      </div>
+      <table>
+        <thead><tr><th>المنتج</th><th>SKU</th><th>الكمية</th><th>حد التنبيه</th><th>الحالة</th></tr></thead>
+        <tbody>
+          ${data.products.map(p => `
+            <tr>
+              <td>${p.name}</td>
+              <td>SKU-${p.id}00${p.id}</td>
+              <td><b>${p.stock}</b></td>
+              <td>10</td>
+              <td>${p.stock === 0 ? '<span class="badge returned">نفذ</span>' : p.stock < 10 ? '<span class="badge pending">قليل</span>' : '<span class="badge delivered">جيد</span>'}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderCustomers() {
+  return `
+    <div class="header"><h1>👥 العملاء</h1></div>
+    <div class="panel">
+      <table>
+        <thead><tr><th>العميل</th><th>الموبايل</th><th>عدد الطلبات</th><th>إجمالي الإنفاق</th><th>الحالة</th></tr></thead>
+        <tbody>
+          <tr><td>أحمد محمد</td><td>01012345678</td><td>5</td><td>3,450 ج</td><td><span class="badge delivered">VIP</span></td></tr>
+          <tr><td>سارة علي</td><td>01123456789</td><td>3</td><td>2,100 ج</td><td><span class="badge confirmed">نشط</span></td></tr>
+          <tr><td>محمد حسن</td><td>01234567890</td><td>1</td><td>450 ج</td><td><span class="badge pending">جديد</span></td></tr>
+          <tr><td>نورا أحمد</td><td>01112223334</td><td>8</td><td>6,200 ج</td><td><span class="badge delivered">VIP</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderWallet() {
+  return `
+    <div class="header"><h1>💰 المحفظة</h1></div>
+    
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:24px;">
+      <div class="wallet-box">
+        <div class="label">رصيد الواتساب</div>
+        <div class="balance">${data.wallet.balance} ج</div>
+        <div style="font-size:13px;">≈ ${data.wallet.messages} رسالة متبقية</div>
+        <button class="btn" style="background:#000; color:#10b981; margin-top:12px;">+ شحن رصيد</button>
+      </div>
+      <div class="wallet-box" style="background:linear-gradient(135deg,#3b82f6,#1e40af); color:#fff;">
+        <div class="label">رصيد الذكاء الاصطناعي</div>
+        <div class="balance">${data.wallet.aiCredits}</div>
+        <div style="font-size:13px;">أمر AI متبقي</div>
+        <button class="btn" style="background:#fff; color:#1e40af; margin-top:12px;">+ شراء رصيد</button>
+      </div>
+    </div>
+    
+    <div class="panel">
+      <div class="panel-title" style="margin-bottom:16px;">آخر الحركات</div>
+      <table>
+        <thead><tr><th>التاريخ</th><th>النوع</th><th>المبلغ</th><th>الرصيد بعد</th><th>الوصف</th></tr></thead>
+        <tbody>
+          <tr><td>2025-01-15</td><td><span class="badge returned">خصم</span></td><td>-2.50 ج</td><td>428.50</td><td>رسالة تأكيد طلب #1042</td></tr>
+          <tr><td>2025-01-15</td><td><span class="badge returned">خصم</span></td><td>-2.50 ج</td><td>431.00</td><td>رسالة تأكيد طلب #1041</td></tr>
+          <tr><td>2025-01-14</td><td><span class="badge delivered">شحن</span></td><td>+500.00 ج</td><td>433.50</td><td>شحن عبر Paymob</td></tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderIntegrations() {
+  return `
+    <div class="header"><h1>🔗 التكاملات</h1></div>
+    <div class="panel">
+      <div class="panel-title" style="margin-bottom:16px;">ربط الخدمات بضغطة زر</div>
+      <div style="display:grid; gap:12px;">
+        ${[
+          {name:'Meta (فيسبوك/إنستجرام)', icon:'📘', status:'متصل', active:true},
+          {name:'TikTok Ads', icon:'🎵', status:'غير متصل', active:false},
+          {name:'Google Ads', icon:'🔍', status:'غير متصل', active:false},
+          {name:'WhatsApp Business', icon:'💬', status:'متصل', active:true},
+          {name:'Bosta Shipping', icon:'🚚', status:'متصل', active:true},
+          {name:'Paymob (مدفوعات)', icon:'💳', status:'غير متصل', active:false}
+        ].map(x => `
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:14px; background:#0f172a; border-radius:8px;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div style="font-size:24px;">${x.icon}</div>
+              <div>
+                <div style="font-weight:bold;">${x.name}</div>
+                <div style="font-size:12px; color:${x.active ? '#10b981' : '#94a3b8'};">${x.status}</div>
+              </div>
+            </div>
+            <button class="btn ${x.active ? 'btn-outline' : 'btn-primary'}">${x.active ? 'إلغاء الربط' : 'ربط'}</button>
           </div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-title" style="font-weight:700;">${isAr ? "دائرة توزيع حالات الطلبات" : "Order Status Donut"}</div>
-        <div class="donut-wrap">
-          <div class="donut-ring" style="background:${donutOrdersBg};"><div class="donut-hole">${state.orders.length}<br/>${isAr ? "طلب" : "Orders"}</div></div>
-          <div class="legend-list">
-            <div class="legend-item"><span class="legend-dot" style="background:#10b981;"></span><span>${isAr ? "تم التسليم" : "Delivered"}: <strong>${a.deliveredCount}</strong></span></div>
-            <div class="legend-item"><span class="legend-dot" style="background:#3b82f6;"></span><span>${isAr ? "قيد الشحن" : "In Transit"}: <strong>${a.inTransitCount}</strong></span></div>
-            <div class="legend-item"><span class="legend-dot" style="background:#ef4444;"></span><span>${isAr ? "مرتجع" : "Returned"}: <strong>${a.returnedCount}</strong></span></div>
-            <div class="legend-item"><span class="legend-dot" style="background:#94a3b8;"></span><span>${isAr ? "جديد" : "New"}: <strong>${a.newCount}</strong></span></div>
-          </div>
-        </div>
+        `).join('')}
       </div>
     </div>
   `;
 }
 
-// Wallet & Plans Tab
-function renderWalletTab() {
-  const isAr = (state.settings?.lang || "ar") === "ar";
-  const w = state.wallet || { balance: 0, billingMode: "plan_and_per_order", activePlanId: "free", perOrderFee: 5, transactions: [] };
-  const activePlan = PLANS.find(p => p.id === w.activePlanId) || PLANS[0];
-
+function renderSettings() {
   return `
-    <div class="section-hdr">
-      <h2>${isAr ? "محفظتك • الباقات والتكلفة لكل أوردر" : "Your Wallet • Plans & Per-Order Cost"}</h2>
-      <button class="success" onclick="openTopUpWalletModal()">+ ${isAr ? "شحن رصيد المحفظة" : "Top Up Wallet"}</button>
-    </div>
-
-    <div class="grid-3">
-      <div class="card">
-        <div class="card-title">${isAr ? "رصيد المحفظة الحالي" : "Current Wallet Balance"}</div>
-        <div class="card-val pos" style="font-size:26px;">${fmtEGP(w.balance)}</div>
-        <div class="card-sub">${isAr ? "يُستخدم لتجديد الباقات وخصم تكلفة الأوردر" : "Used for plan subscriptions & per-order fees"}</div>
-      </div>
-      <div class="card">
-        <div class="card-title">${isAr ? "الباقة الحالية" : "Active Plan"}</div>
-        <div class="card-val info-txt">${isAr ? activePlan.nameAr : activePlan.nameEn}</div>
-        <div class="card-sub">${activePlan.ordersLimit}</div>
-      </div>
-      <div class="card">
-        <div class="card-title">${isAr ? "التكلفة لكل أوردر" : "Cost Per Order"}</div>
-        <div class="card-val warn-txt">${fmtEGP(w.perOrderFee)}</div>
-        <div class="card-sub">${isAr ? "نظام الحساب:" : "Billing mode:"} <strong>${w.billingMode === "per_order" ? "تكلفة لكل أوردر فقط" : w.billingMode === "plan" ? "اشتراك باقة فقط" : "باقة + تكلفة لكل أوردر"}</strong></div>
-      </div>
-    </div>
-
-    <div class="card" style="margin-bottom:16px;">
-      <div class="row-inline" style="justify-content:space-between;margin-bottom:12px;">
-        <h3 style="margin:0;font-size:15px;">${isAr ? "نظام الحساب والباقات المتفق عليها" : "Subscription Plans & Billing Mode"}</h3>
-        <select id="billModeSel" onchange="changeBillingMode(this.value)">
-          <option value="plan_and_per_order" ${w.billingMode === "plan_and_per_order" ? "selected" : ""}>باقة + تكلفة لكل أوردر</option>
-          <option value="per_order" ${w.billingMode === "per_order" ? "selected" : ""}>تكلفة لكل أوردر فقط (Pay Per Order)</option>
-          <option value="plan" ${w.billingMode === "plan" ? "selected" : ""}>اشتراك باقة فقط (Plan Subscription)</option>
-        </select>
-      </div>
-      <div class="grid-3" style="margin-bottom:0;">
-        ${PLANS.map(pl => {
-          const isCur = w.activePlanId === pl.id;
-          return `<div class="card" style="background:var(--panel-2);border-color:${isCur ? "var(--accent)" : "var(--border)"};">
-            <div class="row-inline" style="justify-content:space-between;"><strong>${isAr ? pl.nameAr : pl.nameEn}</strong>${isCur ? `<span class="pill live">${isAr ? "مفعّلة" : "Active"}</span>` : ""}</div>
-            <div class="card-val" style="margin:8px 0;">${pl.price === 0 ? (isAr ? "مجاني" : "Free") : fmtEGP(pl.price)}</div>
-            <div class="muted" style="margin-bottom:6px;">${pl.ordersLimit} • ${isAr ? "سعر الأوردر:" : "Per order:"} <strong>${fmtEGP(pl.perOrderFee)}</strong></div>
-            <p class="muted" style="line-height:1.5;margin-bottom:12px;">${pl.descAr}</p>
-            <button class="sm ${isCur ? "secondary" : "success"}" style="width:100%;" onclick="subscribePlan('${pl.id}')">${isCur ? (isAr ? "الباقة الحالية" : "Current Plan") : (isAr ? "تفعيل الباقة من المحفظة" : "Activate from Wallet")}</button>
-          </div>`;
-        }).join("")}
-      </div>
-    </div>
-
-    <div class="card">
-      <h3 style="margin-top:0;font-size:15px;">${isAr ? "سجل حركات المحفظة" : "Wallet Transactions"}</h3>
-      <div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>النوع</th><th>البيان</th><th>المبلغ</th></tr></thead><tbody>
-        ${(w.transactions || []).map(tx => `<tr><td>${tx.date}</td><td>${tx.type === "deposit" ? "شحن رصيد" : "خصم"}</td><td>${tx.note || "-"}</td><td class="${tx.type === "deposit" ? "pos" : "neg"}"><strong>${tx.type === "deposit" ? "+" : "-"}${fmtEGP(tx.amount)}</strong></td></tr>`).join("")}
-      </tbody></table></div>
-    </div>
-  `;
-}
-
-function changeBillingMode(mode) { state.wallet.billingMode = mode; saveState(); showToast("تم تحديث نظام الحساب"); renderApp(); }
-function subscribePlan(planId) {
-  const pl = PLANS.find(x => x.id === planId);
-  if (!pl) return;
-  if (pl.price > 0) {
-    if ((state.wallet.balance || 0) < pl.price) { showToast("رصيد المحفظة غير كافٍ، اشحن المحفظة أولًا"); return; }
-    state.wallet.balance -= pl.price;
-    state.wallet.transactions.unshift({ id: uid("w"), date: todayStr(), type: "debit", amount: pl.price, note: `اشتراك ${pl.nameAr}` });
-  }
-  state.wallet.activePlanId = pl.id;
-  state.wallet.perOrderFee = pl.perOrderFee;
-  saveState(); showToast(`تم تفعيل ${pl.nameAr}`); renderApp();
-}
-function openTopUpWalletModal() {
-  openModal(`<h3 style="margin-top:0;">شحن رصيد المحفظة</h3><form onsubmit="submitTopUpWallet(event)">
-    <div class="field"><label>المبلغ (ج.م)</label><input type="number" min="50" id="w_amt" value="500" required /></div>
-    <div class="field"><label>ملاحظة / وسيلة الشحن</label><input id="w_note" value="شحن رصيد إنستا باي / فودافون كاش" /></div>
-    <div class="row-inline" style="justify-content:flex-end;"><button type="button" class="secondary" onclick="closeModal()">إلغاء</button><button type="submit" class="success">إضافة الرصيد</button></div>
-  </form>`);
-}
-function submitTopUpWallet(e) {
-  e.preventDefault();
-  const amt = Math.max(1, Number(document.getElementById("w_amt").value) || 0);
-  state.wallet.balance = (Number(state.wallet.balance) || 0) + amt;
-  state.wallet.transactions.unshift({ id: uid("w"), date: todayStr(), type: "deposit", amount: amt, note: document.getElementById("w_note").value.trim() || "شحن رصيد" });
-  saveState(); closeModal(); showToast(`تم إضافة ${fmtEGP(amt)} للمحفظة`); renderApp();
-}
-
-// Storefront, Expenses, Ads, Orders, Products, Partners, Integrations, Team
-function renderStorefrontTab() {
-  const isAr = (state.settings?.lang || "ar") === "ar";
-  const subTabs = [
-    ["products", isAr ? "قائمة المنتجات" : "Store Products"],
-    ["store_orders", isAr ? "الطلبات من المتجر" : "Store Orders"],
-    ["landing_pages", isAr ? "صفحة هبوط لكل منتج" : "Product Landing Pages"],
-    ["store_settings", isAr ? "إعدادات المتجر" : "Store Settings"]
-  ];
-  let bodyHtml = "";
-  if (storeSubTab === "products") {
-    bodyHtml = `<div class="grid-3">${state.products.map(p => `<div class="card">
-      <div class="row-inline" style="justify-content:space-between;"><strong style="font-size:16px;">${p.name}</strong><span class="pos" style="font-weight:800;">${fmtEGP(p.price)}</span></div>
-      <p class="muted" style="line-height:1.6;">${p.description || ""}</p>
-      <div class="row-inline"><button class="sm success" onclick="openLandingPagePreview('${p.id}')">${isAr ? "اطلب الآن" : "Order Now"}</button><button class="sm secondary" onclick="openLandingPagePreview('${p.id}')">${isAr ? "صفحة الهبوط" : "Landing Page"}</button></div>
-    </div>`).join("")}</div>`;
-  } else if (storeSubTab === "store_orders") {
-    const storeOrders = state.orders.filter(o => o.source === "المتجر الإلكتروني" || o.source === "صفحة هبوط");
-    bodyHtml = `<div class="table-wrap"><table><thead><tr><th>الطلب</th><th>المصدر</th><th>العميل</th><th>المحافظة</th><th>المبلغ</th><th>الحالة</th></tr></thead><tbody>${storeOrders.map(o => `<tr><td><strong>${o.id}</strong></td><td><span class="pill">${o.source}</span></td><td>${o.customerName}</td><td>${o.governorate}</td><td><strong>${fmtEGP(getOrderCodAmount(o))}</strong></td><td><strong>${o.status}</strong></td></tr>`).join("")}</tbody></table></div>`;
-  } else if (storeSubTab === "landing_pages") {
-    bodyHtml = `<div class="grid-3">${state.products.map(p => `<div class="card"><strong>${p.name}</strong><div class="muted" style="margin:6px 0;">${p.landingHeadline || p.description || ""}</div><button class="sm success" onclick="openLandingPagePreview('${p.id}')">${isAr ? "معاينة صفحة الهبوط" : "Preview Page"}</button></div>`).join("")}</div>`;
-  } else {
-    bodyHtml = `<div class="card" style="max-width:640px;"><div class="field"><label>اسم المتجر</label><input id="st_name" value="${state.store.name}" /></div><div class="field"><label>وصف المتجر</label><textarea id="st_tagline" rows="2">${state.store.tagline || ""}</textarea></div><button class="success" onclick="saveStorefrontSettings()">حفظ</button></div>`;
-  }
-  return `<div class="section-hdr"><h2>${state.store.name}</h2></div><div class="row-inline" style="margin-bottom:16px;">${subTabs.map(([k, lbl]) => `<button class="sm ${storeSubTab === k ? "" : "secondary"}" onclick="storeSubTab='${k}';renderApp();">${lbl}</button>`).join("")}</div>${bodyHtml}`;
-}
-function saveStorefrontSettings() { state.store.name = document.getElementById("st_name").value.trim() || state.store.name; state.store.tagline = document.getElementById("st_tagline").value.trim(); saveState(); showToast("تم الحفظ"); renderApp(); }
-
-function openLandingPagePreview(prodId) {
-  const p = state.products.find(x => x.id === prodId); if (!p) return;
-  openModal(`<h3>${p.landingHeadline || p.name}</h3><p class="muted">${p.description || ""}</p><form onsubmit="submitStorefrontOrder(event, '${p.id}', 'صفحة هبوط')"><div class="grid-2"><div class="field"><label>الاسم</label><input id="sf_name" required /></div><div class="field"><label>الموبايل</label><input id="sf_phone" required /></div><div class="field"><label>المحافظة</label><select id="sf_gov"><option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>الغربية</option></select></div><div class="field"><label>الكمية</label><input type="number" min="1" id="sf_qty" value="1" required /></div></div><div class="field"><label>العنوان</label><input id="sf_addr" required /></div><div class="row-inline" style="justify-content:flex-end;"><button type="button" class="secondary" onclick="closeModal()">إغلاق</button><button type="submit" class="success">تأكيد الطلب (COD)</button></div></form>`);
-}
-function submitStorefrontOrder(e, prodId, sourceLabel) {
-  e.preventDefault(); const p = state.products.find(x => x.id === prodId); if (!p) return;
-  const qty = Math.max(1, Number(document.getElementById("sf_qty").value) || 1);
-  const shipRate = Number(state.settings.shippingCarrier?.defaultShippingRate) || 70;
-  state.orders.unshift({ id: "ORD-" + Math.floor(1000 + Math.random() * 9000), createdAt: todayStr(), customerName: document.getElementById("sf_name").value.trim(), phone: document.getElementById("sf_phone").value.trim(), governorate: document.getElementById("sf_gov").value, address: document.getElementById("sf_addr").value.trim(), source: sourceLabel, status: "جديد", waybill: "", items: [{ productId: p.id, qty, unitPrice: p.price }], returnReceivedAtWarehouse: false, shippingDetails: { estimatedShipping: shipRate, codAmount: p.price * qty } });
-  chargePerOrderFee();
-  saveState(); closeModal(); showToast("تم تسجيل الطلب"); renderApp();
-}
-
-function chargePerOrderFee() {
-  const w = state.wallet;
-  if (!w) return;
-  if (w.billingMode === "plan") return;
-  const fee = Number(w.perOrderFee) || 0;
-  if (fee > 0 && (w.balance || 0) >= fee) {
-    w.balance -= fee;
-    w.transactions.unshift({ id: uid("w"), date: todayStr(), type: "debit", amount: fee, note: "تكلفة تسجيل أوردر" });
-  }
-}
-
-function renderExpensesTab() {
-  const isAr = (state.settings?.lang || "ar") === "ar";
-  const totalOps = state.expenses.reduce((s, e) => s + (Number(e.amount) || 0), 0);
-  const totalAds = state.adSpendLogs.reduce((s, a) => s + (Number(a.amount) || 0), 0);
-  return `
-    <div class="section-hdr"><h2>${isAr ? "المصاريف الشاملة" : "All Expenses"}</h2><button onclick="openExpenseModal()">+ ${isAr ? "إضافة مصروف" : "Add Expense"}</button></div>
-    <div class="grid-3">
-      <div class="card"><div class="card-title">${isAr ? "المصاريف التشغيلية" : "Operational"}</div><div class="card-val warn-txt">${fmtEGP(totalOps)}</div></div>
-      <div class="card"><div class="card-title">${isAr ? "مصاريف الإعلانات" : "Ad Spend"}</div><div class="card-val neg">${fmtEGP(totalAds)}</div></div>
-      <div class="card"><div class="card-title">${isAr ? "الإجمالي الكلي" : "Total"}</div><div class="card-val">${fmtEGP(totalOps + totalAds)}</div></div>
-    </div>
-    <div class="card"><div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>التصنيف</th><th>البيان</th><th>المبلغ</th><th>إجراء</th></tr></thead><tbody>
-      ${state.expenses.map(e => `<tr><td>${e.date}</td><td><span class="pill">${e.category}</span></td><td>${e.note || "-"}</td><td class="warn-txt"><strong>${fmtEGP(e.amount)}</strong></td><td><button class="sm danger" onclick="state.expenses=state.expenses.filter(x=>x.id!=='${e.id}');saveState();renderApp();">حذف</button></td></tr>`).join("")}
-      ${state.adSpendLogs.map(a => `<tr><td>${a.date}</td><td><span class="pill">إعلانات (${a.platform})</span></td><td>${a.campaign}</td><td class="neg"><strong>${fmtEGP(a.amount)}</strong></td><td><span class="muted">تلقائي</span></td></tr>`).join("")}
-    </tbody></table></div></div>
-  `;
-}
-
-function renderAdsTab() {
-  const isAr = (state.settings?.lang || "ar") === "ar";
-  const conn = state.settings.adConnections || {};
-  const platforms = [
-    { key: "tiktok", name: "TikTok Ads", acc: conn.tiktok?.accountId || "", px: conn.tiktok?.pixelId || "" },
-    { key: "meta", name: "Meta Ads (FB + IG)", acc: conn.meta?.accountId || "", px: conn.meta?.pixelId || "" },
-    { key: "google", name: "Google Ads", acc: conn.google?.accountId || "", px: conn.google?.pixelId || "" },
-    { key: "snapchat", name: "Snapchat Ads", acc: conn.snapchat?.accountId || "", px: conn.snapchat?.pixelId || "" }
-  ];
-  return `
-    <div class="section-hdr"><h2>${isAr ? "منصات الإعلانات وإطلاق الحملات" : "Ad Platforms & Campaigns"}</h2><button class="success" onclick="openLaunchCampaignModal()">+ ${isAr ? "تشغيل حملة جديدة" : "Launch Campaign"}</button></div>
-    <div class="grid-4">${platforms.map(pl => `<div class="card"><div class="row-inline" style="justify-content:space-between;margin-bottom:6px;"><strong>${pl.name}</strong><span class="${pl.acc ? "pos" : "muted"}">${pl.acc ? "مربوط" : "غير مربوط"}</span></div><div class="muted">Account: <code>${pl.acc || "-"}</code></div><button class="sm secondary" style="width:100%;margin-top:10px;" onclick="openAdConnectModal('${pl.key}', '${pl.name}')">${isAr ? "ربط الحساب" : "Connect"}</button></div>`).join("")}</div>
-    <div class="card"><div class="table-wrap"><table><thead><tr><th>الحملة</th><th>المنصة</th><th>الميزانية اليومية</th><th>الحالة</th><th>تحكم</th></tr></thead><tbody>${(state.campaigns || []).map(c => `<tr><td><strong>${c.name}</strong></td><td>${c.platform}</td><td><strong>${fmtEGP(c.dailyBudget)}</strong></td><td><span class="${c.status === "نشط" ? "pos" : "warn-txt"}"><strong>${c.status}</strong></span></td><td><button class="sm secondary" onclick="toggleCampaignStatus('${c.id}')">${c.status === "نشط" ? "إيقاف" : "تشغيل"}</button></td></tr>`).join("")}</tbody></table></div></div>
-  `;
-}
-
-function openAdConnectModal(key, label) {
-  const cur = state.settings.adConnections[key] || {};
-  openModal(`<h3>ربط ${label}</h3><form onsubmit="saveAdConnection(event, '${key}')"><div class="field"><label>Account ID</label><input id="adc_acc" value="${cur.accountId || ""}" required /></div><div class="field"><label>Pixel ID</label><input id="adc_px" value="${cur.pixelId || ""}" /></div><div class="field"><label>Access Token</label><input type="password" id="adc_tok" value="${cur.token || ""}" /></div><div class="row-inline" style="justify-content:flex-end;"><button type="button" class="secondary" onclick="closeModal()">إلغاء</button><button type="submit" class="success">حفظ</button></div></form>`);
-}
-function saveAdConnection(e, key) { e.preventDefault(); state.settings.adConnections[key] = { connected: true, accountId: document.getElementById("adc_acc").value.trim(), pixelId: document.getElementById("adc_px").value.trim(), token: document.getElementById("adc_tok").value.trim() }; saveState(); closeModal(); showToast("تم حفظ الربط"); renderApp(); }
-
-function openLaunchCampaignModal() {
-  openModal(`<h3>تشغيل حملة إعلانية كاملة</h3><form onsubmit="submitLaunchCampaign(event)"><div class="grid-2"><div class="field"><label>المنصة</label><select id="cmp_platform"><option value="Meta (فيسبوك + إنستجرام)">فيسبوك وإنستجرام (Meta)</option><option value="TikTok">تيك توك (TikTok)</option><option value="Google Ads">جوجل (Google)</option><option value="Snapchat Ads">سناب شات (Snapchat)</option></select></div><div class="field"><label>اسم الحملة</label><input id="cmp_name" required /></div><div class="field"><label>المنتج</label><select id="cmp_product">${state.products.map(p => `<option value="${p.id}">${p.name}</option>`).join("")}</select></div><div class="field"><label>الميزانية اليومية</label><input type="number" min="50" id="cmp_budget" value="300" required /></div></div><div class="row-inline" style="justify-content:flex-end;"><button type="button" class="secondary" onclick="closeModal()">إلغاء</button><button type="submit" class="success">تشغيل الحملة</button></div></form>`);
-}
-function submitLaunchCampaign(e) {
-  e.preventDefault();
-  const cmp = { id: "CMP-" + Math.floor(100 + Math.random() * 900), name: document.getElementById("cmp_name").value.trim(), platform: document.getElementById("cmp_platform").value, productId: document.getElementById("cmp_product").value, dailyBudget: Number(document.getElementById("cmp_budget").value) || 0, status: "نشط", createdAt: todayStr() };
-  state.campaigns.unshift(cmp);
-  state.adSpendLogs.unshift({ id: uid("ad"), syncKey: `CMP|${cmp.id}|${todayStr()}`, platform: cmp.platform, campaign: cmp.name, productId: cmp.productId, date: todayStr(), amount: cmp.dailyBudget });
-  saveState(); closeModal(); showToast("تم تشغيل الحملة"); renderApp();
-}
-function toggleCampaignStatus(id) { const c = state.campaigns.find(x => x.id === id); if (c) { c.status = c.status === "نشط" ? "متوقف" : "نشط"; saveState(); renderApp(); } }
-
-function renderOrdersTab() {
-  const statuses = ["ALL", "DELAYED", "جديد", "مؤكد", "قيد الشحن", "تم التسليم", "مرتجع", "ملغي"];
-  const list = state.orders.filter(o => {
-    if (orderStatusFilter === "DELAYED" && !isOrderDelayed(o)) return false;
-    if (orderStatusFilter !== "ALL" && orderStatusFilter !== "DELAYED" && o.status !== orderStatusFilter) return false;
-    if (orderSearch && !`${o.id} ${o.customerName} ${o.phone} ${o.waybill || ""} ${o.governorate}`.toLowerCase().includes(orderSearch.toLowerCase())) return false;
-    return true;
-  });
-  return `
-    ${renderShippingLiveCards()}
-    <div class="section-hdr"><h2>سجل الطلبات (${list.length})</h2><button onclick="openNewOrderModal()">+ إضافة طلب</button></div>
-    <div class="table-wrap"><table><thead><tr><th>الطلب</th><th>العميل</th><th>COD</th><th>الشحن</th><th>الحالة</th><th>صافي الطلب</th></tr></thead><tbody>
-      ${list.map(o => {
-        const m = getOrderMetrics(o);
-        return `<tr><td><strong>${o.id}</strong><div class="muted">${o.createdAt} • ${o.source}</div></td><td><strong>${o.customerName}</strong><div class="muted">${o.phone} • ${o.governorate}</div></td><td>${fmtEGP(getOrderCodAmount(o))}</td><td>${fmtEGP(getEffectiveOrderShippingCost(o))}</td><td><select onchange="changeOrderStatus('${o.id}', this.value)">${["جديد","مؤكد","قيد الشحن","تم التسليم","مرتجع","ملغي"].map(st => `<option value="${st}" ${o.status===st?"selected":""}>${st}</option>`).join("")}</select></td><td class="${m.netProfit >= 0 ? "pos" : "neg"}"><strong>${fmtEGP(m.netProfit)}</strong></td></tr>`;
-      }).join("")}
-    </tbody></table></div>
-  `;
-}
-function changeOrderStatus(orderId, newStatus) {
-  const o = state.orders.find(x => x.id === orderId); if (!o) return;
-  o.status = newStatus;
-  if ((newStatus === "مؤكد" || newStatus === "قيد الشحن") && !o.waybill) {
-    const prov = (state.settings.shippingCarrier?.provider || "BST").slice(0, 3).toUpperCase();
-    const defRate = Number(state.settings.shippingCarrier?.defaultShippingRate) || 70;
-    o.waybill = `${prov}-${Math.floor(100000 + Math.random() * 900000)}`;
-    o.status = "قيد الشحن";
-    o.shippingDetails = { ...(o.shippingDetails || {}), bostaShippingCost: defRate };
-  }
-  saveState(); renderApp();
-}
-
-function renderProductsTab() {
-  return `<div class="section-hdr"><h2>المنتجات والمخزون</h2><button onclick="openProductModal()">+ إضافة منتج</button></div><div class="table-wrap"><table><thead><tr><th>المنتج</th><th>التكلفة</th><th>السعر</th><th>المخزون</th><th>تعديل</th></tr></thead><tbody>${state.products.map(p => `<tr><td><strong>${p.name}</strong></td><td>${fmtEGP(p.cogs)}</td><td><strong>${fmtEGP(p.price)}</strong></td><td>${p.stock}</td><td><button class="sm secondary" onclick="openProductModal('${p.id}')">تعديل</button></td></tr>`).join("")}</tbody></table></div>`;
-}
-
-function renderPartnersTab() {
-  const allNetProfit = computeAnalytics().netProfitAfterExpenses;
-  return `<div class="section-hdr"><h2>الشركاء</h2><div class="row-inline"><button onclick="openPartnerTxModal('capital_repayable')">+ ضخ رأس مال</button><button class="warn" onclick="openPartnerTxModal('withdrawal')">+ سحب شريك</button></div></div><div class="grid-2">${state.partners.map(p => {
-    const ledgers = state.partnerLedgers.filter(l => l.partnerId === p.id);
-    const capRep = ledgers.filter(l => l.type === "capital_repayable").reduce((s, l) => s + Number(l.amount || 0), 0);
-    const wd = ledgers.filter(l => l.type === "withdrawal").reduce((s, l) => s + Number(l.amount || 0), 0);
-    const share = allNetProfit * ((Number(p.sharePct) || 0) / 100);
-    const avail = (capRep + share) - wd;
-    return `<div class="card"><strong>${p.name} (${p.sharePct}%)</strong><hr/><div>رأس مال مسترد: <strong>${fmtEGP(capRep)}</strong></div><div>نصيب الربح: <strong>${fmtEGP(share)}</strong></div><div>السحوبات: <strong class="neg">${fmtEGP(wd)}</strong></div><hr/><div class="card-val ${avail >= 0 ? "pos" : "neg"}">${fmtEGP(avail)}</div></div>`;
-  }).join("")}</div>`;
-}
-
-// Settings Tab: Store Name & Logo Button + Shipping Carrier API + Default Shipping Rate
-function renderIntegrationsTab() {
-  const isAr = (state.settings?.lang || "ar") === "ar";
-  const sc = state.settings.shippingCarrier || {};
-  return `
-    <div class="section-hdr">
-      <h2>${isAr ? "الإعدادات • هوية المتجر وشركات الشحن (API)" : "Settings • Store Branding & Carrier API"}</h2>
-      <div class="row-inline">
-        <button onclick="openStoreBrandingModal()">🏪 ${isAr ? "إضافة/تعديل اسم وشعار المتجر" : "Store Name & Logo"}</button>
-        <button class="success" onclick="saveSettingsForm()">💾 ${isAr ? "حفظ إعدادات الشحن" : "Save Shipping Settings"}</button>
-      </div>
-    </div>
-
-    <div class="grid-2">
-      <div class="card">
-        <h3 style="margin-top:0;font-size:15px;">${isAr ? "ربط شركة الشحن عبر API" : "Shipping Carrier API Integration"}</h3>
-        <div class="field">
-          <label>${isAr ? "اختر شركة الشحن" : "Shipping Carrier"}</label>
-          <select id="sc_provider">
-            <option value="Bosta" ${sc.provider === "Bosta" ? "selected" : ""}>Bosta</option>
-            <option value="J&T" ${sc.provider === "J&T" ? "selected" : ""}>J&T Express</option>
-            <option value="Aramex" ${sc.provider === "Aramex" ? "selected" : ""}>Aramex</option>
-            <option value="Mylerz" ${sc.provider === "Mylerz" ? "selected" : ""}>Mylerz</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>API Key / Token</label>
-          <input type="text" id="sc_apiKey" value="${sc.apiKey || ""}" placeholder="أدخل مفتاح API الخاص بشركة الشحن" />
-        </div>
-        <div class="field">
-          <label>${isAr ? "سعر الشحن الافتراضي للمتجر (ج.م)" : "Default Store Shipping Rate (EGP)"}</label>
-          <input type="number" min="0" id="sc_defaultRate" value="${sc.defaultShippingRate ?? 70}" />
-        </div>
-        <div class="field">
-          <label>${isAr ? "بيئة الربط" : "Environment"}</label>
-          <select id="sc_env">
-            <option value="sandbox" ${sc.env === "sandbox" ? "selected" : ""}>Sandbox (تجريبي)</option>
-            <option value="production" ${sc.env === "production" ? "selected" : ""}>Production (فعلي)</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3 style="margin-top:0;font-size:15px;">${isAr ? "هوية المتجر الحالية" : "Current Store Identity"}</h3>
-        <div class="row-inline" style="margin-bottom:12px;">
-          <div class="brand-badge" style="width:54px;height:54px;font-size:22px;">${state.store.logo ? `<img src="${state.store.logo}" />` : (state.store.name || "م").charAt(0)}</div>
-          <div>
-            <div style="font-weight:800;font-size:16px;">${state.store.name}</div>
-            <div class="muted">${state.store.logo ? (isAr ? "تم تعيين شعار للمتجر" : "Custom logo set") : (isAr ? "لم يتم رفع شعار بعد" : "No logo uploaded")}</div>
-          </div>
-        </div>
-        <button class="secondary" onclick="openStoreBrandingModal()">${isAr ? "تغيير اسم المتجر أو رفع الشعار" : "Edit Store Name / Logo"}</button>
-        <hr/>
-        <div class="field"><label>${isAr ? "وضع التشغيل العام" : "System Mode"}</label>
-          <select id="setSimMode">
-            <option value="true" ${state.settings.simulationMode ? "selected" : ""}>Simulation Mode</option>
-            <option value="false" ${!state.settings.simulationMode ? "selected" : ""}>Live API Mode</option>
-          </select>
-        </div>
-        <div class="field"><label>${isAr ? "رقم واتساب للزر العائم" : "WhatsApp Button Number"}</label><input id="setSupportWa" value="${state.settings.supportWhatsAppPhone || ""}" /></div>
+    <div class="header"><h1>⚙️ الإعدادات</h1></div>
+    <div class="panel">
+      <div class="panel-title" style="margin-bottom:16px;">بيانات المتجر</div>
+      <div style="display:grid; gap:12px; max-width:500px;">
+        <div><label style="font-size:13px; color:#94a3b8;">اسم المتجر</label><br><input style="width:100%; padding:10px; background:#0f172a; border:1px solid #334155; color:#e2e8f0; border-radius:8px; margin-top:4px;" value="متجري"></div>
+        <div><label style="font-size:13px; color:#94a3b8;">الدومين</label><br><input style="width:100%; padding:10px; background:#0f172a; border:1px solid #334155; color:#e2e8f0; border-radius:8px; margin-top:4px;" value="matgary.yourplatform.com"></div>
+        <div><label style="font-size:13px; color:#94a3b8;">رقم الواتساب</label><br><input style="width:100%; padding:10px; background:#0f172a; border:1px solid #334155; color:#e2e8f0; border-radius:8px; margin-top:4px;" value="+201234567890"></div>
+        <button class="btn btn-primary" style="width:fit-content; margin-top:8px;">حفظ التغييرات</button>
       </div>
     </div>
   `;
 }
 
-function openStoreBrandingModal() {
-  openModal(`
-    <h3 style="margin-top:0;">إضافة وتعديل اسم المتجر وشعار المتجر</h3>
-    <form onsubmit="saveStoreBranding(event)">
-      <div class="field"><label>اسم المتجر</label><input id="br_name" value="${state.store.name || ""}" required /></div>
-      <div class="field"><label>رابط الشعار (Image URL) — اختياري</label><input id="br_logo_url" value="${state.store.logo && !state.store.logo.startsWith("data:") ? state.store.logo : ""}" placeholder="https://..." /></div>
-      <div class="field"><label>أو ارفع صورة الشعار من جهازك</label><input type="file" id="br_logo_file" accept="image/*" /></div>
-      <div class="row-inline" style="justify-content:flex-end;">
-        <button type="button" class="secondary" onclick="closeModal()">إلغاء</button>
-        <button type="submit" class="success">حفظ الهوية</button>
-      </div>
-    </form>
-  `);
+// ============ AI CHAT ============
+function sendAI() {
+  const input = document.getElementById('aiInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+  
+  const box = document.getElementById('aiMessages');
+  box.innerHTML += `<div class="ai-msg user">${msg}</div>`;
+  
+  // Simulate AI response
+  setTimeout(() => {
+    let reply = 'تمام! جاري التنفيذ...';
+    if (msg.includes('منتج') || msg.includes('ضيف')) reply = '✅ تم إضافة المنتج بنجاح وظهر في المتجر!';
+    else if (msg.includes('أعلى') || msg.includes('مبيع')) reply = '📊 أعلى منتج مبيعاً: تيشيرت أوفر سايز (350 قطعة هذا الشهر)';
+    else if (msg.includes('إعلان')) reply = '🎯 تم تجهيز حملة إعلانية بميزانية 500 ج/يوم. تأكيد الإطلاق؟';
+    else if (msg.includes('رصيد')) reply = '💰 رصيدك الحالي: 428.50 ج';
+    box.innerHTML += `<div class="ai-msg bot">${reply}</div>`;
+    box.scrollTop = box.scrollHeight;
+  }, 600);
+  
+  input.value = '';
+  box.scrollTop = box.scrollHeight;
 }
 
-function saveStoreBranding(e) {
-  e.preventDefault();
-  const name = document.getElementById("br_name").value.trim() || state.store.name;
-  const urlVal = document.getElementById("br_logo_url").value.trim();
-  const file = document.getElementById("br_logo_file").files?.[0];
-
-  const finishSave = (logoData) => {
-    state.store.name = name;
-    if (logoData !== null) state.store.logo = logoData;
-    saveState();
-    closeModal();
-    showToast("تم تحديث اسم وشعار المتجر");
-    renderApp();
-  };
-
-  if (file) {
-    const r = new FileReader();
-    r.onload = () => finishSave(r.result);
-    r.readAsDataURL(file);
-  } else {
-    finishSave(urlVal || state.store.logo || "");
-  }
-}
-
-function saveSettingsForm() {
-  state.settings.shippingCarrier = {
-    ...(state.settings.shippingCarrier || {}),
-    provider: document.getElementById("sc_provider").value,
-    apiKey: document.getElementById("sc_apiKey").value.trim(),
-    defaultShippingRate: Math.max(0, Number(document.getElementById("sc_defaultRate").value) || 70),
-    env: document.getElementById("sc_env").value
-  };
-  state.settings.simulationMode = document.getElementById("setSimMode").value === "true";
-  state.settings.supportWhatsAppPhone = document.getElementById("setSupportWa").value.trim();
-  saveState();
-  showToast("تم حفظ إعدادات شركة الشحن وسعر الشحن الافتراضي");
-  renderApp();
-}
-
-function renderTeamTab() { return `<div class="section-hdr"><h2>الفريق</h2></div><div class="card">${state.members.map(m => `<div style="padding:8px 0;border-bottom:1px solid var(--border);"><strong>${m.name}</strong> (<code>${m.username}</code>) — ${m.role}</div>`).join("")}</div>`; }
-
-function openModal(html) { document.getElementById("modalBox").innerHTML = html; document.getElementById("modalBackdrop").classList.add("open"); }
-function closeModal() { document.getElementById("modalBackdrop").classList.remove("open"); }
-function openFloatingWhatsAppModal() { const phone = (state.settings.supportWhatsAppPhone || "201000000000").replace(/\D/g, ""); openModal(`<h3>واتساب السريع</h3><a href="https://wa.me/${phone}" target="_blank" rel="noopener"><button type="button" class="success">فتح واتساب</button></a>`); }
-function openDelayRulesModal() {
-  const th = state.settings.shippingCarrier?.cityDelayThresholds || {};
-  openModal(`<h3>مدد تأخير الأوردرات حسب المدن</h3><div class="field"><label>الحد الافتراضي (أيام)</label><input type="number" id="d_def" value="${state.settings.shippingCarrier?.defaultDelayDays ?? 3}" /></div><div id="cRows">${Object.entries(th).map(([c, d]) => `<div class="row-inline" style="margin-bottom:8px;"><input class="cn" value="${c}" /><input type="number" class="cd" value="${d}" style="width:90px;" /></div>`).join("")}</div><div class="row-inline" style="justify-content:flex-end;"><button type="button" class="secondary" onclick="closeModal()">إلغاء</button><button type="button" class="success" onclick="saveDelayRules()">حفظ</button></div>`);
-}
-function saveDelayRules() {
-  state.settings.shippingCarrier.defaultDelayDays = Number(document.getElementById("d_def").value) || 3;
-  const map = {}; const ns = document.querySelectorAll(".cn"), ds = document.querySelectorAll(".cd");
-  ns.forEach((el, i) => { if (el.value.trim()) map[el.value.trim()] = Number(ds[i]?.value) || 3; });
-  state.settings.shippingCarrier.cityDelayThresholds = map; saveState(); closeModal(); renderApp();
-}
-function openNewOrderModal() { openModal(`<h3>إضافة طلب جديد</h3><form onsubmit="submitNewOrder(event)"><div class="grid-2"><div class="field"><label>الاسم</label><input id="no_name" required /></div><div class="field"><label>الهاتف</label><input id="no_phone" required /></div><div class="field"><label>المحافظة</label><input id="no_gov" value="القاهرة" required /></div><div class="field"><label>العنوان</label><input id="no_addr" required /></div><div class="field"><label>المنتج</label><select id="no_prod">${state.products.map(p => `<option value="${p.id}">${p.name}</option>`).join("")}</select></div><div class="field"><label>الكمية</label><input type="number" id="no_qty" value="1" min="1" required /></div></div><div class="row-inline" style="justify-content:flex-end;"><button type="button" class="secondary" onclick="closeModal()">إلغاء</button><button type="submit">حفظ</button></div></form>`); }
-function submitNewOrder(e) {
-  e.preventDefault(); const p = state.products.find(x => x.id === document.getElementById("no_prod").value) || state.products[0]; const qty = Number(document.getElementById("no_qty").value) || 1;
-  const defRate = Number(state.settings.shippingCarrier?.defaultShippingRate) || 70;
-  state.orders.unshift({ id: "ORD-" + Math.floor(1000 + Math.random() * 9000), createdAt: todayStr(), customerName: document.getElementById("no_name").value.trim(), phone: document.getElementById("no_phone").value.trim(), governorate: document.getElementById("no_gov").value.trim(), address: document.getElementById("no_addr").value.trim(), source: "يدوي", status: "جديد", waybill: "", items: [{ productId: p.id, qty, unitPrice: p.price }], shippingDetails: { estimatedShipping: defRate, codAmount: p.price * qty } });
-  chargePerOrderFee(); saveState(); closeModal(); renderApp();
-}
-function openProductModal(prodId = null) {
-  const p = prodId ? state.products.find(x => x.id === prodId) : null;
-  openModal(`<h3>${p ? "تعديل منتج" : "إضافة منتج"}</h3><form onsubmit="saveProduct(event, '${prodId || ""}')"><div class="grid-2"><div class="field"><label>الاسم</label><input id="pr_name" value="${p?.name || ""}" required /></div><div class="field"><label>SKU</label><input id="pr_sku" value="${p?.sku || ""}" /></div><div class="field"><label>التكلفة</label><input type="number" id="pr_cogs" value="${p?.cogs ?? 0}" required /></div><div class="field"><label>السعر</label><input type="number" id="pr_price" value="${p?.price ?? 0}" required /></div><div class="field"><label>المخزون</label><input type="number" id="pr_stock" value="${p?.stock ?? 10}" required /></div></div><div class="field"><label>الوصف</label><textarea id="pr_desc" rows="2">${p?.description || ""}</textarea></div><div class="row-inline" style="justify-content:flex-end;"><button type="button" class="secondary" onclick="closeModal()">إلغاء</button><button type="submit">حفظ</button></div></form>`);
-}
-function saveProduct(e, prodId) {
-  e.preventDefault(); const data = { name: document.getElementById("pr_name").value.trim(), sku: document.getElementById("pr_sku").value.trim(), cogs: Number(document.getElementById("pr_cogs").value) || 0, packaging: 15, price: Number(document.getElementById("pr_price").value) || 0, stock: Number(document.getElementById("pr_stock").value) || 0, description: document.getElementById("pr_desc").value.trim() };
-  if (prodId) { const idx = state.products.findIndex(x => x.id === prodId); if (idx > -1) state.products[idx] = { ...state.products[idx], ...data }; } else state.products.push({ id: uid("p"), ...data });
-  saveState(); closeModal(); renderApp();
-}
-function openExpenseModal() { openModal(`<h3>إضافة مصروف</h3><form onsubmit="saveExpense(event)"><div class="field"><label>التصنيف</label><select id="ex_cat"><option>أدوات واشتراكات</option><option>تغليف</option><option>شحن</option><option>بضاعة</option><option>شحن بضاعة</option><option>مرتبات</option><option>مصاريف عامة</option></select></div><div class="field"><label>المبلغ</label><input type="number" id="ex_amt" required /></div><div class="field"><label>التاريخ</label><input type="date" id="ex_date" value="${todayStr()}" required /></div><div class="field"><label>ملاحظة</label><input id="ex_note" /></div><div class="row-inline" style="justify-content:flex-end;"><button type="button" class="secondary" onclick="closeModal()">إلغاء</button><button type="submit">حفظ</button></div></form>`); }
-function saveExpense(e) { e.preventDefault(); state.expenses.unshift({ id: uid("exp"), category: document.getElementById("ex_cat").value, amount: Number(document.getElementById("ex_amt").value) || 0, date: document.getElementById("ex_date").value || todayStr(), note: document.getElementById("ex_note").value.trim() }); saveState(); closeModal(); renderApp(); }
-function openPartnerTxModal(type) { openModal(`<h3>حركة شريك</h3><form onsubmit="savePartnerTx(event, '${type}')"><div class="field"><label>الشريك</label><select id="pt_p">${state.partners.map(p => `<option value="${p.id}">${p.name}</option>`).join("")}</select></div><div class="field"><label>المبلغ</label><input type="number" id="pt_a" required /></div><div class="row-inline" style="justify-content:flex-end;"><button type="button" class="secondary" onclick="closeModal()">إلغاء</button><button type="submit">حفظ</button></div></form>`); }
-function savePartnerTx(e, type) { e.preventDefault(); state.partnerLedgers.unshift({ id: uid("pl"), date: todayStr(), partnerId: document.getElementById("pt_p").value, type, amount: Number(document.getElementById("pt_a").value) || 0 }); saveState(); closeModal(); renderApp(); }
-function exportJSON() { const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `mnsa-${todayStr()}.json`; a.click(); }
-function importJSON(ev) { const f = ev.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { state = JSON.parse(r.result); saveState(); renderApp(); } catch { showToast("ملف غير صالح"); } }; r.readAsText(f); }
-
-applyLangAndTheme();
-renderBrandLogo();
+// ============ INIT ============
+showPage('dashboard');
 </script>
 </body>
 </html>
